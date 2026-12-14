@@ -1,5 +1,6 @@
 import { Screen, SectionTitle, Card } from "@/components/ui";
 import AnthemPlayer from "./AnthemPlayer";
+import SpotifyGuide from "./SpotifyGuide";
 
 export const metadata = { title: "Himno «Tu Bandera» · Unicaja" };
 
@@ -8,32 +9,12 @@ export default function HimnoPage() {
     <Screen title="Himno" subtitle="«Tu Bandera» · Pablo López" back={{ href: "/mas/", label: "Más" }}>
       <AnthemPlayer />
 
-      <SectionTitle>Escúchalo en tu app de música</SectionTitle>
-      <Card className="space-y-2">
-        <a
-          href="https://open.spotify.com/search/Tu%20Bandera%20Pablo%20L%C3%B3pez"
-          target="_blank"
-          rel="noreferrer"
-          className="flex items-center gap-3 rounded-xl bg-[#1db954] px-4 py-3 font-semibold text-black active:opacity-70"
-        >
-          <span className="text-xl">🎧</span>
-          <span className="flex-1">Buscar en Spotify</span>
-          <span>↗</span>
-        </a>
-        <a
-          href="https://music.apple.com/es/search?term=Tu%20Bandera%20Pablo%20L%C3%B3pez"
-          target="_blank"
-          rel="noreferrer"
-          className="flex items-center gap-3 rounded-xl bg-gradient-to-r from-[#fa233b] to-[#fb5c74] px-4 py-3 font-semibold text-white active:opacity-70"
-        >
-          <span className="text-xl">🎵</span>
-          <span className="flex-1">Buscar en Apple Music</span>
-          <span>↗</span>
-        </a>
-        <p className="pt-1 text-xs text-muted">
-          El himno es un encargo del club y puede que no esté publicado como canción en estas plataformas; los botones abren la búsqueda
-          (a veces aparece en listas de fans). Si no sale, usa el audio de arriba o descárgalo.
+      <SectionTitle>Escúchalo en Spotify</SectionTitle>
+      <Card>
+        <p className="mb-4 text-[15px] leading-snug text-[#d1d1d6]">
+          El himno no está en Spotify, pero puedes meter esta canción en tu Spotify en 3 pasos y escucharla con el resto de tu música.
         </p>
+        <SpotifyGuide />
       </Card>
 
       <SectionTitle>Cómo aprendértelo</SectionTitle>

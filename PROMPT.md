@@ -102,7 +102,9 @@ Favoritos, notificaciones, notas personales, datos en directo, conexión a una A
 - «Tu Bandera», de Pablo López, con los vídeos del **canal oficial del Unicaja en YouTube**: versión con la letra en pantalla y versión original, más un modo «Repetir» y pasos para aprendérselo.
 - La letra no se copia en la app (tiene derechos de autor): sale en el vídeo y hay un enlace a letras.com.
 - **Audio propio** (`public/himno.mp3`, 3:32, añadido a mano): reproductor estilo Apple Music (avance/retroceso 15 s, barra, controles en la pantalla de bloqueo con Media Session) y botón **Descargar MP3**.
-- Botones a **Spotify** y **Apple Music**: abren la búsqueda, porque el himno no aparece publicado en el catálogo de Apple (comprobado con la API de iTunes, 14/12/2026). Si se publica, cambiar por el enlace directo.
+- **Escúchalo en Spotify** (`SpotifyGuide.tsx`): el himno no está publicado en Spotify, así que la app guía para meter el MP3 como «archivo local» (pestañas iPhone / Android / Ordenador, detecta el dispositivo). En iPhone el botón usa el menú Compartir (`navigator.share` con el archivo) para guardarlo directamente en Archivos → En mi iPhone → Spotify; si el navegador no lo permite, descarga normal. Los botones «Abrir Spotify» usan el enlace universal `open.spotify.com/collection`.
+- El MP3 lleva etiquetas (título, artista, álbum y portada con el icono de la app) para que Spotify lo muestre bien. Copia del archivo original sin etiquetas en el scratchpad de la sesión (temporal).
+- **Pendiente:** probarlo en un iPhone real (menú Compartir, carpeta Spotify, nombres exactos de los ajustes de Spotify en español).
 - ⚠️ Si la app se comparte en abierto, el MP3 descargable es distribuir una canción con derechos: para uso personal vale; si no, quitarlo o proteger la web con contraseña (Amplify lo permite).
 
 ### Lesiones (`src/data/injuries.json`, a mano)
