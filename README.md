@@ -1,6 +1,10 @@
 # Unicaja Fan 🏀
 
-App personal para seguir al Unicaja de Málaga y aprender baloncesto. Next.js (App Router) + TypeScript + Tailwind + Recharts. Sin base de datos: todo sale de JSON locales.
+App personal para seguir al Unicaja de Málaga y aprender baloncesto, con aspecto de app nativa de iPhone.
+
+Next.js (App Router) + TypeScript + Tailwind + [Konsta UI](https://konstaui.com) (componentes iOS) + Framework7 Icons + Recharts. Sin base de datos: todo sale de JSON locales.
+
+**En el iPhone:** abre la web en Safari → Compartir → «Añadir a pantalla de inicio». Se abre a pantalla completa, como una app.
 
 ## Arrancar
 

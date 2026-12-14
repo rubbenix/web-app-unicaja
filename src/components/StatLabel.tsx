@@ -24,8 +24,12 @@ export default function StatLabel({ id, children }: { id: string; children?: Rea
     <span ref={ref} className="relative inline-block">
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
-        className="underline decoration-dotted decoration-muted underline-offset-2"
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setOpen((o) => !o);
+        }}
+        className="underline decoration-[#636366] decoration-dotted underline-offset-[3px]"
         aria-expanded={open}
       >
         {children ?? entry.abbr ?? entry.term}
@@ -33,12 +37,12 @@ export default function StatLabel({ id, children }: { id: string; children?: Rea
       {open && (
         <span
           role="tooltip"
-          className="absolute top-full left-0 z-40 mt-1 block w-56 rounded-lg border border-line bg-[#1f242b] p-3 text-left text-xs font-normal whitespace-normal text-[#e8eaed] shadow-xl"
+          className="absolute top-full left-1/2 z-50 mt-2 block w-60 -translate-x-1/2 rounded-2xl bg-[#2c2c2e]/95 p-3.5 text-left text-[13px] leading-snug font-normal tracking-normal whitespace-normal text-white normal-case shadow-2xl ring-1 ring-white/10 backdrop-blur-xl"
         >
-          <strong className="block text-uni-green">{entry.term}</strong>
-          {entry.short}
-          <Link href={`/aprende#${entry.id}`} className="mt-1 block text-uni-purple">
-            Más en el glosario →
+          <strong className="block text-[15px] text-uni-green">{entry.term}</strong>
+          <span className="mt-1 block text-[#d1d1d6]">{entry.short}</span>
+          <Link href={`/aprende/#${entry.id}`} className="mt-2 block font-medium text-uni-green">
+            Más en el glosario ›
           </Link>
         </span>
       )}

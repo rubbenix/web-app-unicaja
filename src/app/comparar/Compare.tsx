@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { PolarAngleAxis, PolarGrid, Radar, RadarChart, ResponsiveContainer, Legend } from "recharts";
+import { Legend, PolarAngleAxis, PolarGrid, Radar, RadarChart, ResponsiveContainer } from "recharts";
 import type { Averages } from "@/lib/stats";
 import { fmtNum, fmtPct } from "@/lib/stats";
 import StatLabel from "@/components/StatLabel";
-import { Card } from "@/components/ui";
+import { Card, PlayerPhoto, SectionTitle } from "@/components/ui";
 
-export type CompareData = { slug: string; name: string; position: string; injured: boolean; a: Averages };
+export type CompareData = { slug: string; name: string; position: string; photo?: string; number: number; injured: boolean; a: Averages };
 
 const ROWS: { key: keyof Averages; id: string; pct?: boolean; lowerIsBetter?: boolean }[] = [
   { key: "games", id: "pj" },
@@ -35,67 +35,74 @@ const RADAR: { key: keyof Averages; label: string }[] = [
 ];
 
 export default function Compare({ data }: { data: CompareData[] }) {
-  const [a, setA] = useState(data[0].slug);
-  const [b, setB] = useState(data[1].slug);
-  const pa = data.find((d) => d.slug === a)!;
-  const pb = data.find((d) => d.slug === b)!;
+  const [a, setA] = useState(data[0]?.slug);
+  const [b, setB] = useState(data[1]?.slug);
+  const pa = data.find((d) => d.slug === a);
+  const pb = data.find((d) => d.slug === b);
+  if (!pa || !pb) return <p className="mx-8 mt-4 text-muted">Todavía no hay datos suficientes.</p>;
 
   // Radar normalizado: 100 = el mejor de la plantilla en esa estadística
   const radar = RADAR.map(({ key, label }) => {
     const max = Math.max(...data.map((d) => d.a[key] as number), 0.01);
-    return { label, [pa.name]: ((pa.a[key] as number) / max) * 100, [pb.name]: ((pb.a[key] as number) / max) * 100 };
+    return { label, A: ((pa.a[key] as number) / max) * 100, B: ((pb.a[key] as number) / max) * 100 };
   });
 
-  const select = (value: string, onChange: (v: string) => void, color: string) => (
-    <select
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      className={`w-full rounded-lg border bg-card p-2 text-sm ${color}`}
-    >
-      {data.map((d) => (
-        <option key={d.slug} value={d.slug}>{d.name}{d.injured ? " (lesionado)" : ""}</option>
-      ))}
-    </select>
+  const picker = (p: CompareData, value: string, onChange: (v: string) => void, ring: string) => (
+    <label className={`relative flex flex-col items-center gap-2 rounded-2xl bg-card p-3 ring-2 ${ring}`}>
+      <PlayerPhoto photo={p.photo} number={p.number} size={64} />
+      <span className="text-center text-sm leading-tight font-semibold">{p.name}</span>
+      <span className="text-xs text-muted">{p.position} · cambiar ⌄</span>
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="absolute inset-0 cursor-pointer opacity-0"
+        aria-label="Elegir jugador"
+      >
+        {data.map((d) => (
+          <option key={d.slug} value={d.slug}>
+            {d.name}
+            {d.injured ? " (lesionado)" : ""}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-2">
-        {select(a, setA, "border-uni-green")}
-        {select(b, setB, "border-uni-purple")}
+      <p className="mx-6 mt-1 text-sm text-muted">Toca un jugador para cambiarlo. Medias por partido.</p>
+      <div className="mx-4 mt-3 grid grid-cols-2 gap-3">
+        {picker(pa, a!, setA, "ring-uni-green")}
+        {picker(pb, b!, setB, "ring-uni-purple")}
       </div>
 
-      <Card className="mt-3 py-1">
-        <div className="grid grid-cols-3 border-b border-line py-2 text-xs">
-          <span className="text-uni-green">{pa.position}</span>
-          <span />
-          <span className="text-right text-uni-purple">{pb.position}</span>
-        </div>
+      <SectionTitle>Cara a cara</SectionTitle>
+      <Card className="py-1">
         {ROWS.map((r) => {
           const va = pa.a[r.key] as number | null;
           const vb = pb.a[r.key] as number | null;
           const fmt = (v: number | null) => (r.pct ? fmtPct(v) : r.key === "games" ? String(v) : fmtNum(v ?? 0));
-          const better = (x: number | null, y: number | null) =>
-            x !== null && y !== null && x !== y && (r.lowerIsBetter ? x < y : x > y);
+          const better = (x: number | null, y: number | null) => x !== null && y !== null && x !== y && (r.lowerIsBetter ? x < y : x > y);
           return (
-            <div key={r.key} className="grid grid-cols-3 border-b border-line py-2 text-sm last:border-0">
-              <span className={better(va, vb) ? "font-bold text-uni-green" : ""}>{fmt(va)}</span>
-              <span className="text-center text-muted"><StatLabel id={r.id} /></span>
-              <span className={`text-right ${better(vb, va) ? "font-bold text-uni-purple" : ""}`}>{fmt(vb)}</span>
+            <div key={r.key} className="grid grid-cols-3 items-center border-b border-line py-2.5 text-[15px] last:border-0">
+              <span className={`tabular-nums ${better(va, vb) ? "font-bold text-uni-green" : "text-muted"}`}>{fmt(va)}</span>
+              <span className="text-center text-xs text-muted"><StatLabel id={r.id} /></span>
+              <span className={`text-right tabular-nums ${better(vb, va) ? "font-bold text-[#b98cf0]" : "text-muted"}`}>{fmt(vb)}</span>
             </div>
           );
         })}
       </Card>
 
-      <Card className="mt-3">
-        <p className="text-xs text-muted">Perfil (100 = el mejor de la plantilla en esa estadística)</p>
+      <SectionTitle>Perfil</SectionTitle>
+      <Card>
+        <p className="text-xs text-muted">100 = el mejor de la plantilla en esa estadística</p>
         <div className="h-72">
           <ResponsiveContainer width="100%" height="100%">
             <RadarChart data={radar} outerRadius="70%">
-              <PolarGrid stroke="#262a31" />
-              <PolarAngleAxis dataKey="label" tick={{ fill: "#9aa3ae", fontSize: 11 }} />
-              <Radar dataKey={pa.name} stroke="#00a651" fill="#00a651" fillOpacity={0.3} />
-              <Radar dataKey={pb.name} stroke="#8a4fc7" fill="#8a4fc7" fillOpacity={0.3} />
+              <PolarGrid stroke="#3a3a3c" />
+              <PolarAngleAxis dataKey="label" tick={{ fill: "#8e8e93", fontSize: 11 }} />
+              <Radar name={pa.name} dataKey="A" stroke="#00a651" fill="#00a651" fillOpacity={0.3} />
+              <Radar name={pb.name} dataKey="B" stroke="#8a4fc7" fill="#8a4fc7" fillOpacity={0.3} />
               <Legend wrapperStyle={{ fontSize: 12 }} />
             </RadarChart>
           </ResponsiveContainer>

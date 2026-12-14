@@ -91,6 +91,17 @@ Favoritos, notificaciones, notas personales, datos en directo, conexión a una A
 - **Aprende:** reglas, posiciones, competiciones y glosario. Las abreviaturas se explican al tocarlas.
 - Navegación inferior fija y modo oscuro con los colores del Unicaja.
 
+### Diseño iOS (14/12/2026)
+- **Konsta UI** (componentes con aspecto iOS sobre Tailwind) e iconos **Framework7 Icons** (estilo SF Symbols).
+- Títulos grandes que se encogen al hacer scroll, barra de pestañas de cristal (Inicio · Plantilla · Partidos · Estadísticas · Más), listas agrupadas como en Ajustes y controles segmentados.
+- Fotos de los jugadores y escudos de los equipos (de acb.com), tarjeta destacada del próximo partido, barras enfrentadas en la comparación de equipos y ranking por estadística.
+- **Instalable en el iPhone** (Safari → Compartir → «Añadir a pantalla de inicio»): manifest, icono propio y pantalla completa sin barras del navegador.
+- `src/components/ios.tsx` hace de puente entre Konsta (componentes de cliente) y las páginas de servidor.
+
+### Himno (`/himno`)
+- «Tu Bandera», de Pablo López, con los vídeos del **canal oficial del Unicaja en YouTube**: versión con la letra en pantalla y versión original, más un modo «Repetir» y pasos para aprendérselo.
+- La letra no se copia en la app (tiene derechos de autor): sale en el vídeo y hay un enlace a letras.com.
+
 ### Lesiones (`src/data/injuries.json`, a mano)
 - Tres estados: `baja` (lesionado), `duda` y `disponible` (juega con molestias). Cada entrada guarda la fuente y la fecha.
 - Se marcan en el inicio, la plantilla, la ficha, el ranking y el comparador.
@@ -126,12 +137,13 @@ Favoritos, notificaciones, notas personales, datos en directo, conexión a una A
 
 ### 4. Datos y contenido
 - [ ] Plantilla de los rivales (acb.com la tiene; reutilizar el script).
-- [ ] Logos de los equipos y fotos de los jugadores (las URLs ya se guardan en los JSON).
 - [ ] Revisar a mano `staff.json`.
 
-### 5. Diseño (cuando todo funcione)
-- [ ] Pulido visual: tipografía, iconos y escudos.
-- [ ] Revisión de accesibilidad y PWA para instalarla en el móvil.
+### 5. Diseño
+- [x] Aspecto de app nativa de iPhone, fotos, escudos y PWA.
+- [ ] Probarla instalada en un iPhone real (márgenes del notch y de la barra inferior).
+- [ ] Revisión de accesibilidad (contraste, tamaños de texto dinámicos).
+- [ ] Modo claro opcional.
 
 ### 6. Futuro
 - [ ] Favoritos, avisos y notas personales.

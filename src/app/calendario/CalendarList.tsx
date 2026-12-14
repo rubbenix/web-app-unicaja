@@ -3,14 +3,14 @@
 import { useState } from "react";
 import type { CompetitionId, Game } from "@/types";
 import GameRow from "@/components/GameRow";
-import { Card } from "@/components/ui";
+import { List, Segmented, SegmentedButton } from "@/components/ios";
 
 const COMPS: { id: CompetitionId | "all"; label: string }[] = [
   { id: "all", label: "Todas" },
-  { id: "acb", label: "ACB" },
-  { id: "bcl", label: "BCL" },
-  { id: "supercopa", label: "Supercopa" },
+  { id: "acb", label: "Liga ACB" },
   { id: "copa", label: "Copa" },
+  { id: "supercopa", label: "Supercopa" },
+  { id: "bcl", label: "BCL" },
 ];
 
 const EMPTY: Partial<Record<CompetitionId | "all", string>> = {
@@ -19,37 +19,44 @@ const EMPTY: Partial<Record<CompetitionId | "all", string>> = {
   bcl: "Todavía no hay datos de la BCL: acb.com solo publica las competiciones españolas. Está pendiente conectar otra fuente.",
 };
 
-const chip = (on: boolean) =>
-  `shrink-0 rounded-full border px-3 py-1 text-sm ${on ? "border-uni-green bg-uni-green text-black" : "border-line text-muted"}`;
-
 export default function CalendarList({ games }: { games: Game[] }) {
   const [comp, setComp] = useState<CompetitionId | "all">("all");
-  const [status, setStatus] = useState<"played" | "scheduled">("played");
+  const [status, setStatus] = useState<"played" | "scheduled">("scheduled");
   let list = games.filter((g) => (comp === "all" || g.competition === comp) && g.status === status);
   if (status === "played") list = list.toReversed(); // lo más reciente arriba
 
   return (
     <>
-      <div className="mb-2 grid grid-cols-2 gap-2">
-        <button className={chip(status === "played")} onClick={() => setStatus("played")}>Jugados</button>
-        <button className={chip(status === "scheduled")} onClick={() => setStatus("scheduled")}>Próximos</button>
+      <div className="mx-4 mt-1">
+        <Segmented strong rounded>
+          <SegmentedButton active={status === "scheduled"} onClick={() => setStatus("scheduled")}>
+            Próximos
+          </SegmentedButton>
+          <SegmentedButton active={status === "played"} onClick={() => setStatus("played")}>
+            Resultados
+          </SegmentedButton>
+        </Segmented>
       </div>
-      <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4">
+      <div className="scroll-x mt-3 flex gap-2 px-4 pb-1">
         {COMPS.map((c) => (
-          <button key={c.id} className={chip(comp === c.id)} onClick={() => setComp(c.id)}>
+          <button
+            key={c.id}
+            onClick={() => setComp(c.id)}
+            className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium ${comp === c.id ? "bg-uni-green text-black" : "bg-card text-white"}`}
+          >
             {c.label}
           </button>
         ))}
       </div>
-      <Card className="py-0">
-        {list.length === 0 ? (
-          <p className="py-4 text-sm text-muted">
-            {EMPTY[comp] ?? "No hay partidos."}
-          </p>
-        ) : (
-          list.map((g) => <GameRow key={g.id} game={g} />)
-        )}
-      </Card>
+      {list.length === 0 ? (
+        <p className="mx-6 mt-6 rounded-2xl bg-card p-4 text-[15px] text-muted">{EMPTY[comp] ?? "No hay partidos."}</p>
+      ) : (
+        <List strong inset className="!mt-3">
+          {list.map((g) => (
+            <GameRow key={g.id} game={g} />
+          ))}
+        </List>
+      )}
     </>
   );
 }

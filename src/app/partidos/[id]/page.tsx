@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { games, getGame, getPlayer, getTeam } from "@/lib/data";
-import { fmtPct, gameScore, pct, playedGames, points, rebounds, teamTotals, valuation } from "@/lib/stats";
+import { gameScore, pct, playedGames, points, rebounds, teamTotals, valuation } from "@/lib/stats";
 import { fmtLongDate, fmtMin, fmtTime } from "@/lib/format";
 import type { TeamLine } from "@/types";
 import StatLabel from "@/components/StatLabel";
-import { Card, CompBadge, SectionTitle, TeamBadge } from "@/components/ui";
+import { Card, CompBadge, PlayerPhoto, Screen, SectionTitle, TeamLogo } from "@/components/ui";
 
 // Solo existen las páginas generadas en el build (exportación estática)
 export const dynamicParams = false;
@@ -21,56 +21,77 @@ export default async function GamePage({ params }: PageProps<"/partidos/[id]">) 
   const g = getGame(id);
   if (!g || !g.boxScore || !g.quarters) notFound();
   const opp = getTeam(g.opponent)!;
+  const uni = getTeam("unicaja");
   const score = gameScore(g)!;
+  const won = score.unicaja > score.opponent;
   const us = teamTotals(g.boxScore.unicaja);
   const them = g.boxScore.opponent;
-  const lines = g.boxScore.unicaja.toSorted((a, b) => getPlayer(a.player)!.number - getPlayer(b.player)!.number);
-  const [home, away] = g.home ? ["Unicaja", opp.name] : [opp.name, "Unicaja"];
+  const lines = g.boxScore.unicaja.toSorted((a, b) => points(b) - points(a));
+  const homeT = g.home ? uni : opp;
+  const awayT = g.home ? opp : uni;
   const [homeQ, awayQ] = g.home ? [g.quarters.unicaja, g.quarters.opponent] : [g.quarters.opponent, g.quarters.unicaja];
   const [homeS, awayS] = g.home ? [score.unicaja, score.opponent] : [score.opponent, score.unicaja];
+  const top = lines[0];
+  const topP = top && getPlayer(top.player);
 
   return (
-    <>
-      <Link href="/calendario" className="text-sm text-muted">← Calendario</Link>
-      <Card className="mt-2">
+    <Screen title={g.round} back={{ href: "/calendario/", label: "Partidos" }}>
+      <section className="mx-4 mt-2 rounded-3xl bg-card p-5">
         <div className="flex items-center justify-between text-xs text-muted">
-          <span>{g.round}</span>
           <CompBadge id={g.competition} />
+          <span>FINAL</span>
         </div>
-        <div className="mt-3 flex items-center justify-around">
-          <div className="flex flex-col items-center gap-1">
-            <TeamBadge shortName={g.home ? "UNI" : opp.shortName} highlight={g.home} />
-            <span className="text-xs">{home}</span>
+        <div className="mt-4 flex items-center justify-between">
+          <div className="flex w-24 flex-col items-center gap-2">
+            <TeamLogo team={homeT} size={56} />
+            <span className="text-center text-sm font-semibold">{homeT?.name}</span>
           </div>
-          <div className="text-3xl font-bold tabular-nums">
-            {homeS} - {awayS}
+          <div className="flex items-baseline gap-3 text-4xl font-bold tabular-nums">
+            <span className={homeS > awayS ? "" : "text-muted"}>{homeS}</span>
+            <span className="text-xl text-muted">-</span>
+            <span className={awayS > homeS ? "" : "text-muted"}>{awayS}</span>
           </div>
-          <div className="flex flex-col items-center gap-1">
-            <TeamBadge shortName={g.home ? opp.shortName : "UNI"} highlight={!g.home} />
-            <span className="text-xs">{away}</span>
+          <div className="flex w-24 flex-col items-center gap-2">
+            <TeamLogo team={awayT} size={56} />
+            <span className="text-center text-sm font-semibold">{awayT?.name}</span>
           </div>
         </div>
-        <p className="mt-3 text-center text-xs text-muted capitalize">
-          {fmtLongDate(g.date)} · {fmtTime(g.date)} · {g.venue}
+        <p className={`mt-4 text-center text-sm font-semibold ${won ? "text-uni-green" : "text-[#ff6961]"}`}>
+          {won ? "Victoria" : "Derrota"} del Unicaja por {Math.abs(score.unicaja - score.opponent)} puntos
         </p>
-        <p className={`mt-2 text-center text-sm font-semibold ${score.unicaja > score.opponent ? "text-uni-green" : "text-red-400"}`}>
-          {score.unicaja > score.opponent ? "Victoria" : "Derrota"} del Unicaja por {Math.abs(score.unicaja - score.opponent)} puntos
+        <p className="mt-1 text-center text-xs text-muted">
+          {fmtLongDate(g.date)} · {fmtTime(g.date)}
         </p>
-      </Card>
+        <p className="text-center text-xs text-muted">{g.venue}</p>
+      </section>
+
+      {topP && (
+        <Link href={`/plantilla/${topP.slug}/`} className="mx-4 mt-3 flex items-center gap-3 rounded-2xl bg-card p-3 active:opacity-70">
+          <PlayerPhoto photo={topP.photo} number={topP.number} size={44} />
+          <div className="flex-1">
+            <div className="text-xs text-muted">MÁXIMO ANOTADOR DEL UNICAJA</div>
+            <div className="font-semibold">{topP.name}</div>
+          </div>
+          <div className="text-right">
+            <div className="text-2xl font-bold text-uni-green">{points(top)}</div>
+            <div className="text-xs text-muted">{valuation(top)} de valoración</div>
+          </div>
+        </Link>
+      )}
 
       <SectionTitle>Parciales por <StatLabel id="cuarto">cuarto</StatLabel></SectionTitle>
-      <Card className="p-0">
+      <Card className="overflow-hidden p-0">
         <div className="table-wrap">
           <table>
             <thead>
-              <tr><th>Equipo</th><th>1.º</th><th>2.º</th><th>3.º</th><th>4.º</th><th>Total</th></tr>
+              <tr><th>Equipo</th><th>1.º</th><th>2.º</th><th>3.º</th><th>4.º</th>{homeQ.length > 4 && <th>Pró.</th>}<th>Total</th></tr>
             </thead>
             <tbody>
-              {[[home, homeQ, homeS], [away, awayQ, awayS]].map(([n, q, s]) => (
-                <tr key={n as string}>
-                  <td>{n as string}</td>
-                  {(q as number[]).map((x, i) => <td key={i}>{x}</td>)}
-                  <td className="font-bold">{s as number}</td>
+              {([[homeT, homeQ, homeS], [awayT, awayQ, awayS]] as const).map(([t, q, s]) => (
+                <tr key={t?.slug}>
+                  <td className="font-medium">{t?.shortName}</td>
+                  {q.map((x, i) => <td key={i}>{x}</td>)}
+                  <td className="font-bold">{s}</td>
                 </tr>
               ))}
             </tbody>
@@ -78,8 +99,11 @@ export default async function GamePage({ params }: PageProps<"/partidos/[id]">) 
         </div>
       </Card>
 
+      <SectionTitle>Comparación de equipos</SectionTitle>
+      <TeamCompare us={us} them={them} oppName={opp.shortName} />
+
       <SectionTitle>Estadísticas del Unicaja</SectionTitle>
-      <Card className="p-0">
+      <Card className="overflow-hidden p-0">
         <div className="table-wrap">
           <table>
             <thead>
@@ -90,12 +114,12 @@ export default async function GamePage({ params }: PageProps<"/partidos/[id]">) 
             </thead>
             <tbody>
               {lines.map((l) => {
-                const p = getPlayer(l.player)!;
+                const p = getPlayer(l.player);
                 return (
                   <tr key={l.player}>
                     <td>
-                      <Link href={`/plantilla/${p.slug}`}>
-                        <span className="text-muted">{p.number}</span> {p.name}
+                      <Link href={`/plantilla/${l.player}/`} className="font-medium">
+                        <span className="text-muted">{p?.number}</span> {p?.name ?? l.player}
                       </Link>
                     </td>
                     <td>{fmtMin(l.min)}</td>
@@ -113,7 +137,7 @@ export default async function GamePage({ params }: PageProps<"/partidos/[id]">) 
                     <td>{l.fc}</td>
                     <td>{l.fr}</td>
                     <td>{l.pm > 0 ? `+${l.pm}` : l.pm}</td>
-                    <td className="font-semibold">{valuation(l)}</td>
+                    <td className="font-semibold text-uni-green">{valuation(l)}</td>
                   </tr>
                 );
               })}
@@ -121,38 +145,53 @@ export default async function GamePage({ params }: PageProps<"/partidos/[id]">) 
           </table>
         </div>
       </Card>
-
-      <SectionTitle>Comparación de equipos</SectionTitle>
-      <TeamCompare us={us} them={them} oppName={opp.shortName} />
-    </>
+      <p className="mx-8 mt-2 text-xs text-muted">Desliza la tabla hacia los lados. Toca una abreviatura para saber qué significa.</p>
+    </Screen>
   );
 }
 
+/** Barras enfrentadas al estilo de Apple Sports. */
 function TeamCompare({ us, them, oppName }: { us: TeamLine; them: TeamLine; oppName: string }) {
-  const rows: { id: string; a: string; b: string }[] = [
-    { id: "t2p", a: fmtPct(pct(us.t2m, us.t2a)), b: fmtPct(pct(them.t2m, them.t2a)) },
-    { id: "t3p", a: fmtPct(pct(us.t3m, us.t3a)), b: fmtPct(pct(them.t3m, them.t3a)) },
-    { id: "tlp", a: fmtPct(pct(us.ftm, us.fta)), b: fmtPct(pct(them.ftm, them.fta)) },
-    { id: "reb", a: String(rebounds(us)), b: String(rebounds(them)) },
-    { id: "ro", a: String(us.ro), b: String(them.ro) },
-    { id: "ast", a: String(us.ast), b: String(them.ast) },
-    { id: "rob", a: String(us.stl), b: String(them.stl) },
-    { id: "per", a: String(us.tov), b: String(them.tov) },
-    { id: "tap", a: String(us.blk), b: String(them.blk) },
-    { id: "val", a: String(valuation(us)), b: String(valuation(them)) },
+  const rows: { id: string; a: number; b: number; pct?: boolean; lowerIsBetter?: boolean }[] = [
+    { id: "t2p", a: pct(us.t2m, us.t2a) ?? 0, b: pct(them.t2m, them.t2a) ?? 0, pct: true },
+    { id: "t3p", a: pct(us.t3m, us.t3a) ?? 0, b: pct(them.t3m, them.t3a) ?? 0, pct: true },
+    { id: "tlp", a: pct(us.ftm, us.fta) ?? 0, b: pct(them.ftm, them.fta) ?? 0, pct: true },
+    { id: "reb", a: rebounds(us), b: rebounds(them) },
+    { id: "ro", a: us.ro, b: them.ro },
+    { id: "ast", a: us.ast, b: them.ast },
+    { id: "rob", a: us.stl, b: them.stl },
+    { id: "per", a: us.tov, b: them.tov, lowerIsBetter: true },
+    { id: "tap", a: us.blk, b: them.blk },
   ];
+  const fmt = (v: number, isPct?: boolean) => (isPct ? `${v.toFixed(0)}%` : String(v));
   return (
-    <Card className="py-1">
-      <div className="grid grid-cols-3 border-b border-line py-2 text-xs text-muted">
-        <span>UNI</span><span className="text-center">Estadística</span><span className="text-right">{oppName}</span>
+    <Card className="space-y-4">
+      <div className="flex justify-between text-xs font-semibold">
+        <span className="text-uni-green">UNICAJA</span>
+        <span className="text-muted">{oppName}</span>
       </div>
-      {rows.map((r) => (
-        <div key={r.id} className="grid grid-cols-3 border-b border-line py-2 text-sm last:border-0">
-          <span className="font-semibold">{r.a}</span>
-          <span className="text-center text-muted"><StatLabel id={r.id} /></span>
-          <span className="text-right font-semibold">{r.b}</span>
-        </div>
-      ))}
+      {rows.map((r) => {
+        const total = r.a + r.b || 1;
+        const aBetter = r.lowerIsBetter ? r.a < r.b : r.a > r.b;
+        const bBetter = r.lowerIsBetter ? r.b < r.a : r.b > r.a;
+        return (
+          <div key={r.id}>
+            <div className="flex items-center justify-between text-sm">
+              <span className={`w-12 font-semibold tabular-nums ${aBetter ? "text-white" : "text-muted"}`}>{fmt(r.a, r.pct)}</span>
+              <span className="text-xs text-muted"><StatLabel id={r.id} /></span>
+              <span className={`w-12 text-right font-semibold tabular-nums ${bBetter ? "text-white" : "text-muted"}`}>{fmt(r.b, r.pct)}</span>
+            </div>
+            <div className="mt-1.5 flex h-1.5 gap-1">
+              <div className="flex flex-1 justify-end overflow-hidden rounded-full bg-[#2c2c2e]">
+                <div className={`h-full rounded-full ${aBetter ? "bg-uni-green" : "bg-[#636366]"}`} style={{ width: `${(r.a / total) * 100}%` }} />
+              </div>
+              <div className="flex flex-1 overflow-hidden rounded-full bg-[#2c2c2e]">
+                <div className={`h-full rounded-full ${bBetter ? "bg-white" : "bg-[#636366]"}`} style={{ width: `${(r.b / total) * 100}%` }} />
+              </div>
+            </div>
+          </div>
+        );
+      })}
     </Card>
   );
 }

@@ -2,9 +2,12 @@ const dateFmt = new Intl.DateTimeFormat("es-ES", { weekday: "short", day: "numer
 const timeFmt = new Intl.DateTimeFormat("es-ES", { hour: "2-digit", minute: "2-digit" });
 const longFmt = new Intl.DateTimeFormat("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
-export const fmtDate = (iso: string) => dateFmt.format(new Date(iso));
+/** Primera letra en mayúscula ("sábado, 19 de…" -> "Sábado, 19 de…") */
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+export const fmtDate = (iso: string) => cap(dateFmt.format(new Date(iso)));
 export const fmtTime = (iso: string) => timeFmt.format(new Date(iso));
-export const fmtLongDate = (iso: string) => longFmt.format(new Date(iso));
+export const fmtLongDate = (iso: string) => cap(longFmt.format(new Date(iso)));
 export const fmtHeight = (cm: number) => (cm ? `${(cm / 100).toFixed(2).replace(".", ",")} m` : "—");
 /** 23.9 minutos -> "23:54" */
 export const fmtMin = (min: number) => {

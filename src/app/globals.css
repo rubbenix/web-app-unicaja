@@ -1,24 +1,33 @@
 @import "tailwindcss";
+/* Konsta UI: componentes con aspecto iOS (incluye la variante `dark` por clase) */
+@import "konsta/react/theme.css";
 
 @theme {
+  /* Color principal de Konsta (botones, enlaces, pestaña activa…) = verde Unicaja */
+  --color-brand-primary: #00a651;
+  --color-brand-purple: #8a4fc7;
+
   --color-uni-green: #00a651;
   --color-uni-green-soft: #0d3b26;
   --color-uni-purple: #8a4fc7;
   --color-uni-purple-soft: #2a1840;
-  --color-bg: #0b0d10;
-  --color-card: #15181d;
-  --color-line: #262a31;
-  --color-muted: #9aa3ae;
+  --color-muted: #8e8e93; /* gris secundario de iOS */
+  --color-line: #38383a; /* separador de iOS (oscuro) */
+  --color-card: #1c1c1e; /* fondo de celda de iOS (oscuro) */
+  --color-bg: #000000;
 }
 
+html,
 body {
-  background: var(--color-bg);
-  color: #e8eaed;
+  height: 100%;
+  background: #000;
+  overscroll-behavior: none;
 }
 
-/* Tablas anchas: scroll horizontal con la primera columna fija */
+/* Tablas anchas (box score, etc.): scroll horizontal con la primera columna fija */
 .table-wrap {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .table-wrap table {
   border-collapse: separate;
@@ -26,12 +35,16 @@ body {
   width: 100%;
   font-size: 0.8125rem;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 .table-wrap th,
 .table-wrap td {
-  padding: 0.45rem 0.5rem;
-  border-bottom: 1px solid var(--color-line);
+  padding: 0.55rem 0.6rem;
+  border-bottom: 0.5px solid var(--color-line);
   text-align: right;
+}
+.table-wrap tr:last-child td {
+  border-bottom: none;
 }
 .table-wrap th:first-child,
 .table-wrap td:first-child {
@@ -44,4 +57,16 @@ body {
 .table-wrap th {
   color: var(--color-muted);
   font-weight: 600;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+}
+
+/* Scroll horizontal sin barra visible (chips, tarjetas) */
+.scroll-x {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.scroll-x::-webkit-scrollbar {
+  display: none;
 }

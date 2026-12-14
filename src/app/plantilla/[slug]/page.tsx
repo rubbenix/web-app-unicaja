@@ -5,9 +5,9 @@ import { averages, fmtNum, fmtPct, playerLines, points, valuation } from "@/lib/
 import { fmtDate, fmtHeight, fmtMin } from "@/lib/format";
 import type { CompetitionId } from "@/types";
 import StatLabel from "@/components/StatLabel";
-import { Card, CompBadge, SectionTitle, StatBox } from "@/components/ui";
-import PlayerChart from "./PlayerChart";
 import InjuryBadge, { InjuryNotice } from "@/components/InjuryBadge";
+import { Card, CompBadge, PlayerPhoto, Screen, SectionTitle, StatBox } from "@/components/ui";
+import PlayerChart from "./PlayerChart";
 
 // Solo existen las páginas generadas en el build (exportación estática)
 export const dynamicParams = false;
@@ -25,6 +25,7 @@ export default async function PlayerPage({ params }: PageProps<"/plantilla/[slug
   const p = getPlayer(slug);
   if (!p) notFound();
 
+  const injury = getInjury(slug);
   const lines = playerLines(games, slug);
   const all = averages(lines.map((l) => l.line));
   const comps = (["acb", "bcl", "supercopa", "copa"] as CompetitionId[])
@@ -32,43 +33,38 @@ export default async function PlayerPage({ params }: PageProps<"/plantilla/[slug
     .filter((x) => x.a.games > 0);
   const pos = glossary.find((g) => g.id === POSITION_ID[p.position]);
   const chart = lines.map(({ game, line }) => ({
-    label: getTeam(game.opponent)!.shortName,
+    label: getTeam(game.opponent)?.shortName ?? "",
     PTS: points(line),
     VAL: valuation(line),
   }));
 
   return (
-    <>
-      <Link href="/plantilla" className="text-sm text-muted">← Plantilla</Link>
-      <div className="mt-2 flex items-center gap-4">
-        <span className="text-5xl font-bold text-uni-green tabular-nums">{p.number}</span>
-        <div>
-          <h1 className="text-2xl font-bold">
-            {p.name}
-            <InjuryBadge injury={getInjury(p.slug)} />
-          </h1>
-          <p className="text-sm text-muted">
-            {p.position} · {fmtHeight(p.heightCm)}{p.age ? ` · ${p.age} años` : ""}{p.nationality ? ` · ${p.nationality}` : ""}
-            {!p.active && " · Ya no está en la plantilla"}
-          </p>
+    <Screen title={p.name} back={{ href: "/plantilla/", label: "Plantilla" }}>
+      <div className="mx-4 mt-2 flex items-center gap-4 rounded-3xl bg-gradient-to-br from-[#0a6b3a] to-[#2a1840] p-4">
+        <PlayerPhoto photo={p.photo} number={p.number} size={96} />
+        <div className="min-w-0">
+          <div className="text-4xl leading-none font-bold text-uni-green tabular-nums">#{p.number}</div>
+          <div className="mt-1 text-lg font-semibold">
+            {p.position}
+            <InjuryBadge injury={injury} />
+          </div>
+          <div className="text-sm text-white/70">
+            {fmtHeight(p.heightCm)}
+            {p.age ? ` · ${p.age} años` : ""}
+            {p.nationality ? ` · ${p.nationality}` : ""}
+          </div>
+          {!p.active && <div className="text-xs text-muted">Ya no está en la plantilla</div>}
         </div>
       </div>
 
-      <InjuryNotice injury={getInjury(p.slug)} />
+      <InjuryNotice injury={injury} />
 
-      {pos && (
-        <Card className="mt-4">
-          <p className="text-xs text-muted">¿QUÉ HACE UN {p.position.toUpperCase()}?</p>
-          <p className="mt-1 text-sm">{pos.long}</p>
-        </Card>
-      )}
-
-      <SectionTitle>Medias de la temporada ({all.games} partidos)</SectionTitle>
-      <div className="grid grid-cols-4 gap-2">
-        <StatBox label={<StatLabel id="pts" />} value={fmtNum(all.pts)} />
+      <SectionTitle>Medias de la temporada · {all.games} partidos</SectionTitle>
+      <div className="mx-4 grid grid-cols-4 gap-2">
+        <StatBox label={<StatLabel id="pts" />} value={fmtNum(all.pts)} accent />
         <StatBox label={<StatLabel id="reb" />} value={fmtNum(all.reb)} />
         <StatBox label={<StatLabel id="ast" />} value={fmtNum(all.ast)} />
-        <StatBox label={<StatLabel id="val" />} value={fmtNum(all.val)} />
+        <StatBox label={<StatLabel id="val" />} value={fmtNum(all.val)} accent />
         <StatBox label={<StatLabel id="min" />} value={fmtNum(all.min)} />
         <StatBox label={<StatLabel id="rob" />} value={fmtNum(all.stl)} />
         <StatBox label={<StatLabel id="tap" />} value={fmtNum(all.blk)} />
@@ -76,95 +72,123 @@ export default async function PlayerPage({ params }: PageProps<"/plantilla/[slug
       </div>
 
       <SectionTitle>Tiro</SectionTitle>
-      <div className="grid grid-cols-3 gap-2">
-        <StatBox label={<StatLabel id="t2p" />} value={fmtPct(all.t2p)} />
-        <StatBox label={<StatLabel id="t3p" />} value={fmtPct(all.t3p)} />
-        <StatBox label={<StatLabel id="tlp" />} value={fmtPct(all.ftp)} />
-      </div>
-
-      <SectionTitle>Por competición</SectionTitle>
-      <Card className="p-0">
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Comp.</th>
-                <th><StatLabel id="pj" /></th>
-                <th><StatLabel id="min" /></th>
-                <th><StatLabel id="pts" /></th>
-                <th><StatLabel id="reb" /></th>
-                <th><StatLabel id="ast" /></th>
-                <th><StatLabel id="t2p" /></th>
-                <th><StatLabel id="t3p" /></th>
-                <th><StatLabel id="tlp" /></th>
-                <th><StatLabel id="val" /></th>
-              </tr>
-            </thead>
-            <tbody>
-              {comps.map(({ c, a }) => (
-                <tr key={c}>
-                  <td><CompBadge id={c} /></td>
-                  <td>{a.games}</td>
-                  <td>{fmtNum(a.min)}</td>
-                  <td>{fmtNum(a.pts)}</td>
-                  <td>{fmtNum(a.reb)}</td>
-                  <td>{fmtNum(a.ast)}</td>
-                  <td>{fmtPct(a.t2p)}</td>
-                  <td>{fmtPct(a.t3p)}</td>
-                  <td>{fmtPct(a.ftp)}</td>
-                  <td>{fmtNum(a.val)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+      <Card className="space-y-3">
+        {[
+          { id: "t2p", label: "Tiros de 2", v: all.t2p, made: all.t2m, att: all.t2a },
+          { id: "t3p", label: "Triples", v: all.t3p, made: all.t3m, att: all.t3a },
+          { id: "tlp", label: "Tiros libres", v: all.ftp, made: all.ftm, att: all.fta },
+        ].map((r) => (
+          <div key={r.id}>
+            <div className="flex justify-between text-sm">
+              <StatLabel id={r.id}>{r.label}</StatLabel>
+              <span className="font-semibold tabular-nums">
+                {fmtPct(r.v)} <span className="font-normal text-muted">({fmtNum(r.made)}/{fmtNum(r.att)} por partido)</span>
+              </span>
+            </div>
+            <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[#3a3a3c]">
+              <div className="h-full rounded-full bg-uni-green" style={{ width: `${r.v ?? 0}%` }} />
+            </div>
+          </div>
+        ))}
       </Card>
 
-      <SectionTitle>Evolución partido a partido</SectionTitle>
-      <Card>
-        <PlayerChart data={chart} />
-      </Card>
+      {pos && (
+        <>
+          <SectionTitle>¿Qué hace un {p.position.toLowerCase()}?</SectionTitle>
+          <Card>
+            <p className="text-[15px] leading-relaxed text-[#d1d1d6]">{pos.long}</p>
+          </Card>
+        </>
+      )}
 
-      <SectionTitle>Partido a partido</SectionTitle>
-      <Card className="p-0">
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Rival</th>
-                <th><StatLabel id="min" /></th>
-                <th><StatLabel id="pts" /></th>
-                <th><StatLabel id="t2" /></th>
-                <th><StatLabel id="t3" /></th>
-                <th><StatLabel id="tl" /></th>
-                <th><StatLabel id="reb" /></th>
-                <th><StatLabel id="ast" /></th>
-                <th><StatLabel id="val" /></th>
-              </tr>
-            </thead>
-            <tbody>
-              {lines.toReversed().map(({ game, line }) => (
-                <tr key={game.id}>
-                  <td>
-                    <Link href={`/partidos/${game.id}`} className="text-uni-green">
-                      {game.home ? "vs" : "@"} {getTeam(game.opponent)!.shortName}
-                    </Link>{" "}
-                    <span className="text-xs text-muted">{fmtDate(game.date)}</span>
-                  </td>
-                  <td>{fmtMin(line.min)}</td>
-                  <td>{points(line)}</td>
-                  <td>{line.t2m}/{line.t2a}</td>
-                  <td>{line.t3m}/{line.t3a}</td>
-                  <td>{line.ftm}/{line.fta}</td>
-                  <td>{line.ro + line.rd}</td>
-                  <td>{line.ast}</td>
-                  <td>{valuation(line)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Card>
-    </>
+      {chart.length > 0 && (
+        <>
+          <SectionTitle>Evolución partido a partido</SectionTitle>
+          <Card>
+            <PlayerChart data={chart} />
+          </Card>
+        </>
+      )}
+
+      {comps.length > 1 && (
+        <>
+          <SectionTitle>Por competición</SectionTitle>
+          <Card className="overflow-hidden p-0">
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Comp.</th>
+                    <th><StatLabel id="pj" /></th>
+                    <th><StatLabel id="pts" /></th>
+                    <th><StatLabel id="reb" /></th>
+                    <th><StatLabel id="ast" /></th>
+                    <th><StatLabel id="val" /></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {comps.map(({ c, a }) => (
+                    <tr key={c}>
+                      <td><CompBadge id={c} /></td>
+                      <td>{a.games}</td>
+                      <td>{fmtNum(a.pts)}</td>
+                      <td>{fmtNum(a.reb)}</td>
+                      <td>{fmtNum(a.ast)}</td>
+                      <td>{fmtNum(a.val)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Card>
+        </>
+      )}
+
+      {lines.length > 0 && (
+        <>
+          <SectionTitle>Partido a partido</SectionTitle>
+          <Card className="overflow-hidden p-0">
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Rival</th>
+                    <th><StatLabel id="min" /></th>
+                    <th><StatLabel id="pts" /></th>
+                    <th><StatLabel id="t2" /></th>
+                    <th><StatLabel id="t3" /></th>
+                    <th><StatLabel id="tl" /></th>
+                    <th><StatLabel id="reb" /></th>
+                    <th><StatLabel id="ast" /></th>
+                    <th><StatLabel id="val" /></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {lines.toReversed().map(({ game, line }) => (
+                    <tr key={game.id}>
+                      <td>
+                        <Link href={`/partidos/${game.id}/`} className="font-medium text-uni-green">
+                          {game.home ? "vs" : "@"} {getTeam(game.opponent)?.shortName}
+                        </Link>{" "}
+                        <span className="text-xs text-muted">{fmtDate(game.date)}</span>
+                      </td>
+                      <td>{fmtMin(line.min)}</td>
+                      <td className="font-semibold">{points(line)}</td>
+                      <td>{line.t2m}/{line.t2a}</td>
+                      <td>{line.t3m}/{line.t3a}</td>
+                      <td>{line.ftm}/{line.fta}</td>
+                      <td>{line.ro + line.rd}</td>
+                      <td>{line.ast}</td>
+                      <td className="font-semibold">{valuation(line)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Card>
+        </>
+      )}
+      {lines.length === 0 && <p className="mx-8 mt-6 text-sm text-muted">Todavía no ha jugado esta temporada.</p>}
+    </Screen>
   );
 }
