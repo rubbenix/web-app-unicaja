@@ -1,0 +1,166 @@
+[
+  {
+    "competition": "acb",
+    "name": "Liga regular",
+    "zones": [
+      {
+        "from": 1,
+        "to": 8,
+        "label": "Playoff por el título",
+        "color": "green"
+      },
+      {
+        "from": 17,
+        "to": 18,
+        "label": "Descenso",
+        "color": "red"
+      }
+    ],
+    "rows": [
+      {
+        "team": "real-madrid",
+        "played": 12,
+        "won": 12,
+        "lost": 0,
+        "pointsFor": 1279,
+        "pointsAgainst": 1034
+      },
+      {
+        "team": "valencia-basket",
+        "played": 12,
+        "won": 9,
+        "lost": 3,
+        "pointsFor": 1225,
+        "pointsAgainst": 1079
+      },
+      {
+        "team": "barca",
+        "played": 12,
+        "won": 8,
+        "lost": 4,
+        "pointsFor": 1172,
+        "pointsAgainst": 1086
+      },
+      {
+        "team": "baskonia",
+        "played": 12,
+        "won": 8,
+        "lost": 4,
+        "pointsFor": 1113,
+        "pointsAgainst": 1037
+      },
+      {
+        "team": "tenerife",
+        "played": 12,
+        "won": 8,
+        "lost": 4,
+        "pointsFor": 1051,
+        "pointsAgainst": 989
+      },
+      {
+        "team": "bilbao",
+        "played": 12,
+        "won": 8,
+        "lost": 4,
+        "pointsFor": 1107,
+        "pointsAgainst": 1093
+      },
+      {
+        "team": "zaragoza",
+        "played": 12,
+        "won": 7,
+        "lost": 5,
+        "pointsFor": 1108,
+        "pointsAgainst": 1078
+      },
+      {
+        "team": "girona",
+        "played": 12,
+        "won": 7,
+        "lost": 5,
+        "pointsFor": 1073,
+        "pointsAgainst": 1114
+      },
+      {
+        "team": "murcia",
+        "played": 12,
+        "won": 6,
+        "lost": 6,
+        "pointsFor": 1080,
+        "pointsAgainst": 1069
+      },
+      {
+        "team": "breogan",
+        "played": 12,
+        "won": 6,
+        "lost": 6,
+        "pointsFor": 1248,
+        "pointsAgainst": 1250
+      },
+      {
+        "team": "unicaja",
+        "played": 12,
+        "won": 5,
+        "lost": 7,
+        "pointsFor": 1045,
+        "pointsAgainst": 1020
+      },
+      {
+        "team": "obradoiro",
+        "played": 12,
+        "won": 5,
+        "lost": 7,
+        "pointsFor": 1062,
+        "pointsAgainst": 1141
+      },
+      {
+        "team": "manresa",
+        "played": 12,
+        "won": 5,
+        "lost": 7,
+        "pointsFor": 1071,
+        "pointsAgainst": 1174
+      },
+      {
+        "team": "joventut",
+        "played": 12,
+        "won": 4,
+        "lost": 8,
+        "pointsFor": 1056,
+        "pointsAgainst": 1061
+      },
+      {
+        "team": "coruna",
+        "played": 12,
+        "won": 4,
+        "lost": 8,
+        "pointsFor": 1110,
+        "pointsAgainst": 1217
+      },
+      {
+        "team": "burgos",
+        "played": 12,
+        "won": 3,
+        "lost": 9,
+        "pointsFor": 1069,
+        "pointsAgainst": 1129
+      },
+      {
+        "team": "lleida",
+        "played": 12,
+        "won": 2,
+        "lost": 10,
+        "pointsFor": 1085,
+        "pointsAgainst": 1231
+      },
+      {
+        "team": "andorra",
+        "played": 12,
+        "won": 1,
+        "lost": 11,
+        "pointsFor": 1051,
+        "pointsAgainst": 1203
+      }
+    ]
+  }
+]

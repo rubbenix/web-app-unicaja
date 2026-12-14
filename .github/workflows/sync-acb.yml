@@ -1,0 +1,34 @@
+# Actualiza cada día los datos de la Liga Endesa desde acb.com.
+# Si hay cambios, hace commit de src/data/*.json; Amplify detecta el push y vuelve a desplegar la app.
+name: Sincronizar datos ACB
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # 07:00/08:00 en Madrid, cada día
+  workflow_dispatch: # botón "Run workflow" para lanzarlo a mano
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # El script solo usa la librería estándar de Node: no hace falta npm install
+      - run: node scripts/sync-acb.mjs
+      - name: Commit si hay datos nuevos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # meta.json cambia siempre (fecha): solo se hace commit si cambió algo más
+          if git diff --quiet -- src/data ':!src/data/meta.json'; then
+            echo "Sin cambios en los datos."
+          else
+            git add src/data
+            git commit -m "Datos ACB: actualización automática"
+            git push
+          fi

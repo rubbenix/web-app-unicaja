@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-uni-green: #00a651;
+  --color-uni-green-soft: #0d3b26;
+  --color-uni-purple: #8a4fc7;
+  --color-uni-purple-soft: #2a1840;
+  --color-bg: #0b0d10;
+  --color-card: #15181d;
+  --color-line: #262a31;
+  --color-muted: #9aa3ae;
+}
+
+body {
+  background: var(--color-bg);
+  color: #e8eaed;
+}
+
+/* Tablas anchas: scroll horizontal con la primera columna fija */
+.table-wrap {
+  overflow-x: auto;
+}
+.table-wrap table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+.table-wrap th,
+.table-wrap td {
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid var(--color-line);
+  text-align: right;
+}
+.table-wrap th:first-child,
+.table-wrap td:first-child {
+  position: sticky;
+  left: 0;
+  text-align: left;
+  background: var(--color-card);
+  z-index: 1;
+}
+.table-wrap th {
+  color: var(--color-muted);
+  font-weight: 600;
+}

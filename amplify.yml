@@ -1,0 +1,22 @@
+# Configuración de build para AWS Amplify Hosting.
+# La app es una exportación estática: `next build` genera HTML puro en /out.
+# Los datos vienen de los JSON de src/data (los actualiza la GitHub Action diaria).
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - nvm install 22
+        - nvm use 22
+        - npm ci
+    build:
+      commands:
+        - npm test
+        - npm run build
+  artifacts:
+    baseDirectory: out
+    files:
+      - "**/*"
+  cache:
+    paths:
+      - node_modules/**/*

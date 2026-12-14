@@ -1,0 +1,240 @@
+[
+  {
+    "slug": "barca",
+    "name": "Barça",
+    "fullName": "Barça",
+    "shortName": "BAR",
+    "city": "Barcelona",
+    "country": "España",
+    "acbClubId": 2,
+    "logo": "https://static.acb.com/img/www/clubes2024/2324BarcaLogoweb.png",
+    "competitions": [
+      "acb",
+      "supercopa"
+    ]
+  },
+  {
+    "slug": "baskonia",
+    "name": "Baskonia",
+    "fullName": "Kosner Baskonia",
+    "shortName": "BKN",
+    "city": "Vitoria",
+    "country": "España",
+    "acbClubId": 3,
+    "logo": "https://static.acb.com/img/www/clubes2025/2526KosnerBaskoniaLogo.png",
+    "competitions": [
+      "acb",
+      "supercopa"
+    ]
+  },
+  {
+    "slug": "girona",
+    "name": "Bàsquet Girona",
+    "fullName": "FIATC Girona",
+    "shortName": "GIR",
+    "city": "Girona",
+    "country": "España",
+    "acbClubId": 591,
+    "logo": "https://static.acb.com/img/www/clubes2026/202627FIATCGironaLogoPositivo.png",
+    "competitions": [
+      "acb"
+    ]
+  },
+  {
+    "slug": "bilbao",
+    "name": "Bilbao Basket",
+    "fullName": "Surne Bilbao",
+    "shortName": "SBB",
+    "city": "Bilbao",
+    "country": "España",
+    "acbClubId": 4,
+    "logo": "https://static.acb.com/img/www/clubes2022/logo_surnebb_pos.png",
+    "competitions": [
+      "acb"
+    ]
+  },
+  {
+    "slug": "joventut",
+    "name": "Joventut",
+    "fullName": "Asisa Joventut",
+    "shortName": "JOV",
+    "city": "Badalona",
+    "country": "España",
+    "acbClubId": 8,
+    "logo": "https://static.acb.com/img/www/clubes2026/202526AsisaJoventutLogoPosisitvo.png",
+    "competitions": [
+      "acb",
+      "supercopa"
+    ]
+  },
+  {
+    "slug": "tenerife",
+    "name": "La Laguna Tenerife",
+    "fullName": "La Laguna Tenerife",
+    "shortName": "LLT",
+    "city": "San Cristóbal de La Laguna",
+    "country": "España",
+    "acbClubId": 28,
+    "logo": "https://static.acb.com/img/www/clubes2024/2425LaLagunaTenerifeLogo.png",
+    "competitions": [
+      "acb"
+    ]
+  },
+  {
+    "slug": "coruna",
+    "name": "Leyma Coruña",
+    "fullName": "Leyma Coruña",
+    "shortName": "COR",
+    "city": "A Coruña",
+    "country": "España",
+    "acbClubId": 657,
+    "logo": "https://static.acb.com/img/www/clubes2026/202627LeymaCorunaLogoPositivoOK.png",
+    "competitions": [
+      "acb"
+    ]
+  },
+  {
+    "slug": "lleida",
+    "name": "Lleida",
+    "fullName": "iLERNA Lleida",
+    "shortName": "ILE",
+    "city": "Lleida",
+    "country": "España",
+    "acbClubId": 658,
+    "logo": "https://static.acb.com/img/www/clubes2026/202526IlernaLleidaLogoPositivo.png",
+    "competitions": [
+      "acb"
+    ]
+  },
+  {
+    "slug": "manresa",
+    "name": "Manresa",
+    "fullName": "Kids&Us Manresa",
+    "shortName": "K&U",
+    "city": "Manresa",
+    "country": "España",
+    "acbClubId": 10,
+    "logo": "https://static.acb.com/img/www/clubes2026/202526KidsUsManresa.png",
+    "competitions": [
+      "acb"
+    ]
+  },
+  {
+    "slug": "andorra",
+    "name": "MoraBanc Andorra",
+    "fullName": "MoraBanc Andorra",
+    "shortName": "MBA",
+    "city": "Andorra la Vella",
+    "country": "Andorra",
+    "acbClubId": 22,
+    "logo": "https://static.acb.com/img/www/clubes2026/20252026MorabancAndorraLogoPositivoOK.png",
+    "competitions": [
+      "acb"
+    ]
+  },
+  {
+    "slug": "obradoiro",
+    "name": "Obradoiro",
+    "fullName": "Monbus Obradoiro",
+    "shortName": "MOB",
+    "city": "Santiago de Compostela",
+    "country": "España",
+    "acbClubId": 57,
+    "logo": "https://static.acb.com/img/www/clubes2026/202627MonbusObradoiroLogoPositivoOK.png",
+    "competitions": [
+      "acb"
+    ]
+  },
+  {
+    "slug": "real-madrid",
+    "name": "Real Madrid",
+    "fullName": "Real Madrid",
+    "shortName": "RMB",
+    "city": "Madrid",
+    "country": "España",
+    "acbClubId": 9,
+    "logo": "https://static.acb.com/img/www/clubes2024/2324RealMadrid_Logoweb.png",
+    "competitions": [
+      "acb"
+    ]
+  },
+  {
+    "slug": "breogan",
+    "name": "Río Breogán",
+    "fullName": "Río Breogán",
+    "shortName": "BRE",
+    "city": "Lugo",
+    "country": "España",
+    "acbClubId": 25,
+    "logo": "https://static.acb.com/logos/1718/breogan_00.png",
+    "competitions": [
+      "acb"
+    ]
+  },
+  {
+    "slug": "burgos",
+    "name": "San Pablo Burgos",
+    "fullName": "Recoletas Salud San Pablo Burgos",
+    "shortName": "BUR",
+    "city": "Burgos",
+    "country": "España",
+    "acbClubId": 549,
+    "logo": "https://static.acb.com/img/www/clubes2025/2526SanPabloLogo.png",
+    "competitions": [
+      "acb"
+    ]
+  },
+  {
+    "slug": "murcia",
+    "name": "UCAM Murcia",
+    "fullName": "UCAM Murcia",
+    "shortName": "UCM",
+    "city": "Murcia",
+    "country": "España",
+    "acbClubId": 12,
+    "logo": "https://static.acb.com/img/www/clubes2026/202627ucamcblogoverticalcolor.png",
+    "competitions": [
+      "acb"
+    ]
+  },
+  {
+    "slug": "unicaja",
+    "name": "Unicaja",
+    "fullName": "Unicaja",
+    "shortName": "UNI",
+    "city": "Málaga",
+    "country": "España",
+    "acbClubId": 14,
+    "logo": "https://static.acb.com/img/www/clubes2024/2324UnicajaLogo.png",
+    "competitions": [
+      "acb"
+    ]
+  },
+  {
+    "slug": "valencia-basket",
+    "name": "Valencia Basket",
+    "fullName": "Valencia Basket",
+    "shortName": "VBC",
+    "city": "Valencia",
+    "country": "España",
+    "acbClubId": 13,
+    "logo": "https://static.acb.com/img/www/clubes2026/202627ValenciaBasket40Anys.png",
+    "competitions": [
+      "acb",
+      "supercopa"
+    ]
+  },
+  {
+    "slug": "zaragoza",
+    "name": "Zaragoza",
+    "fullName": "Casademont Zaragoza",
+    "shortName": "CAZ",
+    "city": "Zaragoza",
+    "country": "España",
+    "acbClubId": 16,
+    "logo": "https://static.acb.com/img/www/clubes2024/2425CasademontZaragoza.png",
+    "competitions": [
+      "acb"
+    ]
+  }
+]

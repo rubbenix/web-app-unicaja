@@ -1,0 +1,6 @@
+[
+  { "id": "acb", "name": "Liga Endesa", "shortName": "ACB", "description": "La liga española. 18 equipos juegan todos contra todos, ida y vuelta (34 jornadas). Los 8 primeros pasan al playoff por el título; los 2 últimos descienden." },
+  { "id": "bcl", "name": "Basketball Champions League", "shortName": "BCL", "description": "Competición europea organizada por FIBA. Primero hay una fase de grupos, después una segunda fase de grupos, cuartos de final y una Final Four. El Unicaja la ganó en 2024 y 2025." },
+  { "id": "copa", "name": "Copa del Rey", "shortName": "Copa", "description": "Torneo de eliminatorias a partido único que se juega en febrero, en una sola ciudad y en un fin de semana largo. Se clasifican los 8 primeros de la ACB al terminar la primera vuelta. El Unicaja la ganó en 2023 y 2025." },
+  { "id": "supercopa", "name": "Supercopa Endesa", "shortName": "Supercopa", "description": "Torneo de 4 equipos (semifinales y final) que abre la temporada en septiembre." }
+]
