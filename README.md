@@ -45,6 +45,15 @@ La app es una **exportación estática** (`output: "export"` en `next.config.ts`
 2. En la consola de AWS → **Amplify** → *Create new app* → **GitHub** → elige el repositorio y la rama `main`.
 3. Amplify detecta `amplify.yml` (build: `npm ci`, `npm test`, `npm run build`; artefactos en `out/`). No hace falta tocar nada más.
 4. *(Recomendado)* En **Hosting → Rewrites and redirects**, añade una regla para la página 404: origen `/<*>`, destino `/404.html`, tipo `404 (Rewrite)`.
+5. `customHttp.yml` añade las cabeceras: HSTS (fuerza HTTPS), seguridad básica y caché larga para `_next/static`, `img/` y el MP3. Amplify ya sirve todo por HTTPS.
+
+### Variables de entorno (Amplify → Hosting → Environment variables)
+| Variable | Para qué | ¿Obligatoria? |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Dirección pública (`https://...`) para sitemap, robots y la imagen al compartir. Sin ella se usa la de Amplify (`https://<rama>.<app>.amplifyapp.com`). | Solo con dominio propio |
+| `NEXT_PUBLIC_GOATCOUNTER_CODE` | Activa la analítica [GoatCounter](https://www.goatcounter.com) (gratis, sin cookies, sin banner). Crea la cuenta y pon aquí el código. | No |
+
+No hay secretos: todo lo que lleva `NEXT_PUBLIC_` acaba en el navegador, así que nunca pongas ahí claves privadas.
 
 ### Actualización diaria de los datos
 `.github/workflows/sync-acb.yml` se ejecuta cada día a las 06:00 UTC: lanza `npm run sync` y, si hay datos nuevos, hace commit. Amplify detecta el push y vuelve a desplegar la app.

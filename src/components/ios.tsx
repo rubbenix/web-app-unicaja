@@ -39,6 +39,7 @@ export function LargeNavbar({
 }) {
   return (
     <Navbar
+      component="header"
       large
       transparent
       centerTitle

@@ -3,6 +3,8 @@ import { List, ListItem } from "@/components/ios";
 import { Screen, SectionTitle } from "@/components/ui";
 import RosterList from "./RosterList";
 
+export const metadata = { title: "Plantilla", description: "Jugadores del Unicaja: dorsal, posición, altura y foto, con quién está lesionado." };
+
 export default function PlantillaPage() {
   return (
     <Screen title="Plantilla" subtitle="Temporada 2026/27">

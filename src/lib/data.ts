@@ -8,6 +8,7 @@ import glossaryJson from "@/data/glossary.json";
 import competitionsJson from "@/data/competitions.json";
 import injuriesJson from "@/data/injuries.json";
 import metaJson from "@/data/meta.json";
+import imagesJson from "@/data/images.json";
 import { fmtUpdated } from "@/lib/format";
 import type { Competition, CompetitionId, Game, GlossaryEntry, Injury, Player, StaffMember, Standings, Team } from "@/types";
 
@@ -15,12 +16,17 @@ import type { Competition, CompetitionId, Game, GlossaryEntry, Injury, Player, S
 /** Fecha de la última sincronización con acb.com (npm run sync). */
 export const DATA_UPDATED = fmtUpdated(metaJson.updated);
 
+// Fotos y escudos reducidos a WebP en public/img (scripts/images.mjs); si falta alguno, se usa el de acb.com
+const localImages = imagesJson as Record<"players" | "teams", Record<string, { path: string } | undefined>>;
+const withPhoto = (p: Player): Player => ({ ...p, photo: localImages.players[p.slug]?.path ?? p.photo });
+const withLogo = (t: Team): Team => ({ ...t, logo: localImages.teams[t.slug]?.path ?? t.logo });
+
 /** Todos los jugadores con partidos o ficha esta temporada (incluye los que ya se fueron). */
-export const allPlayers = (playersJson as Player[]).toSorted((a, b) => a.number - b.number);
+export const allPlayers = (playersJson as Player[]).map(withPhoto).toSorted((a, b) => a.number - b.number);
 /** Plantilla actual. */
 export const players = allPlayers.filter((p) => p.active);
 export const staff = staffJson as StaffMember[];
-export const teams = teamsJson as Team[];
+export const teams = (teamsJson as Team[]).map(withLogo);
 export const games = gamesJson as Game[];
 export const standings = standingsJson as Standings[];
 export const glossary = glossaryJson as GlossaryEntry[];

@@ -3,7 +3,9 @@ import { averages, fmtNum, fmtPct, playedGames, playerLines, points, record, tea
 import StatLabel from "@/components/StatLabel";
 import { Card, Screen, SectionTitle, StatBox } from "@/components/ui";
 import Ranking, { type RankingRow } from "./RankingTable";
-import TeamChart from "./TeamChart";
+import { TeamChart } from "@/components/lazyCharts";
+
+export const metadata = { title: "Estadísticas", description: "Líderes del Unicaja en puntos, rebotes, asistencias y porcentajes de tiro, con cada estadística explicada." };
 
 export default function EstadisticasPage() {
   const played = playedGames(games);

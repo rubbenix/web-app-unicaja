@@ -2,7 +2,10 @@ import { Screen, SectionTitle, Card } from "@/components/ui";
 import AnthemPlayer from "./AnthemPlayer";
 import SpotifyGuide from "./SpotifyGuide";
 
-export const metadata = { title: "Himno «Tu Bandera» · Unicaja" };
+export const metadata = {
+  title: "Himno «Tu Bandera»",
+  description: "Escucha y aprende el himno del Unicaja, «Tu Bandera», de Pablo López: audio, vídeo con letra y cómo pasarlo a Spotify.",
+};
 
 export default function HimnoPage() {
   return (

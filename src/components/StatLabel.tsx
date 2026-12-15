@@ -29,7 +29,7 @@ export default function StatLabel({ id, children }: { id: string; children?: Rea
           e.stopPropagation();
           setOpen((o) => !o);
         }}
-        className="underline decoration-[#636366] decoration-dotted underline-offset-[3px]"
+        className="-my-1 py-1 underline decoration-[#636366] decoration-dotted underline-offset-[3px]"
         aria-expanded={open}
       >
         {children ?? entry.abbr ?? entry.term}

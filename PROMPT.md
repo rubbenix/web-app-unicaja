@@ -112,6 +112,20 @@ Favoritos, notificaciones, notas personales, datos en directo, conexión a una A
 - Se marcan en el inicio, la plantilla, la ficha, el ranking y el comparador.
 - Datos actuales: parte médico oficial de la ACB de la jornada 12 (11/12/2026).
 
+### Calidad web (15/12/2026)
+- **SEO:** título y descripción por página (`Plantilla · Unicaja Fan`, `Lleida 90-84 Unicaja · Unicaja Fan`…), `h1` y zonas (`header`/`main`/`nav`), `sitemap.xml`, `robots.txt` (bloquea `/himno.mp3`), `src/lib/site.ts` con la URL pública.
+- **Compartir:** imagen `og.png` 1200×630 generada en el build + etiquetas Open Graph/Twitter. **Favicon** `favicon.ico` (16/32/48).
+- **Página 404 propia** (`not-found.tsx` → `out/404.html`, con `noindex`).
+- **Imágenes:** `scripts/images.mjs` (con `npm run sync`) baja fotos y escudos de acb.com y los guarda en WebP pequeños en `public/img` (de 4,1 MB a 340 KB); `src/data/images.json` dice cuáles hay. Si falta una, se usa la remota. Carga diferida (`loading="lazy"`).
+- **Velocidad:** gráficas (Recharts) en carga diferida (`components/lazyCharts.tsx`); el MP3 no se descarga hasta pulsar ▶ o abrir la guía de Spotify.
+- **Accesibilidad:** auditoría axe-core (WCAG 2.2 AA) sin problemas en las 14 pantallas: contraste del verde de las etiquetas y del rojo de «Lesionado», zonas táctiles de 24 px en las abreviaturas, enlace subrayado en el parte médico.
+- **HTTPS y cabeceras:** `customHttp.yml` (HSTS, nosniff, X-Frame-Options, caché).
+- **Analítica opcional:** GoatCounter, sin cookies, solo si se define `NEXT_PUBLIC_GOATCOUNTER_CODE`; cuenta también la navegación dentro de la app.
+- **Enlaces:** 119 internos sin rotos; externos OK salvo letras.com, que bloquea a los robots (no se pudo comprobar automáticamente).
+- **Secretos:** no hay ninguno en el código; `.env*` está en `.gitignore`.
+- **Formularios / antispam:** la app no tiene formularios. Si algún día se añade uno (contacto…), validar en el navegador y con un campo trampa (honeypot) o Cloudflare Turnstile.
+- **Medición:** móvil con 4G lento y CPU x4 (como Lighthouse), mediana de 3 pasadas. Carga completa media de 10,6 s → 1,5 s; datos de 18,3 MB → 4,3 MB sumando las 11 pantallas.
+
 ## ⚠️ Qué datos son reales
 
 | Dato | Estado |

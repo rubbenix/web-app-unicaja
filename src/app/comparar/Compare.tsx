@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Legend, PolarAngleAxis, PolarGrid, Radar, RadarChart, ResponsiveContainer } from "recharts";
+import { CompareRadar } from "@/components/lazyCharts";
 import type { Averages } from "@/lib/stats";
 import { fmtNum, fmtPct } from "@/lib/stats";
 import StatLabel from "@/components/StatLabel";
@@ -96,17 +96,7 @@ export default function Compare({ data }: { data: CompareData[] }) {
       <SectionTitle>Perfil</SectionTitle>
       <Card>
         <p className="text-xs text-muted">100 = el mejor de la plantilla en esa estadística</p>
-        <div className="h-72">
-          <ResponsiveContainer width="100%" height="100%">
-            <RadarChart data={radar} outerRadius="70%">
-              <PolarGrid stroke="#3a3a3c" />
-              <PolarAngleAxis dataKey="label" tick={{ fill: "#8e8e93", fontSize: 11 }} />
-              <Radar name={pa.name} dataKey="A" stroke="#00a651" fill="#00a651" fillOpacity={0.3} />
-              <Radar name={pb.name} dataKey="B" stroke="#8a4fc7" fill="#8a4fc7" fillOpacity={0.3} />
-              <Legend wrapperStyle={{ fontSize: 12 }} />
-            </RadarChart>
-          </ResponsiveContainer>
-        </div>
+        <CompareRadar data={radar} nameA={pa.name} nameB={pb.name} />
       </Card>
     </>
   );

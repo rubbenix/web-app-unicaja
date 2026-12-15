@@ -1,0 +1,150 @@
+{
+  "players": {
+    "tyson-perez": {
+      "path": "/img/players/tyson-perez.webp",
+      "src": "https://static.acb.com/media/PRO/00/00/93/36/74/0000933674_5-6_01.jpg"
+    },
+    "yannick-nzosa": {
+      "path": "/img/players/yannick-nzosa.webp",
+      "src": "https://static.acb.com/media/PRO/00/00/93/37/45/0000933745_5-6_01.jpg"
+    },
+    "tyler-kalinoski": {
+      "path": "/img/players/tyler-kalinoski.webp",
+      "src": "https://static.acb.com/media/PRO/00/00/93/36/40/0000933640_5-6_01.jpg"
+    },
+    "jonathan-barreiro": {
+      "path": "/img/players/jonathan-barreiro.webp",
+      "src": "https://static.acb.com/media/PRO/00/00/93/34/56/0000933456_5-6_01.jpg"
+    },
+    "ignas-brazdeikis": {
+      "path": "/img/players/ignas-brazdeikis.webp",
+      "src": "https://static.acb.com/media/PRO/00/00/93/34/17/0000933417_5-6_01.jpg"
+    },
+    "alberto-diaz": {
+      "path": "/img/players/alberto-diaz.webp",
+      "src": "https://static.acb.com/media/PRO/00/00/93/32/67/0000933267_5-6_01.jpg"
+    },
+    "kevin-knox": {
+      "path": "/img/players/kevin-knox.webp",
+      "src": "https://static.acb.com/media/PRO/00/00/94/89/26/0000948926_5-6_01.jpg"
+    },
+    "simonas-lukosius": {
+      "path": "/img/players/simonas-lukosius.webp",
+      "src": "https://static.acb.com/media/PRO/00/00/93/36/00/0000933600_5-6_01.jpg"
+    },
+    "nihad-djedovic": {
+      "path": "/img/players/nihad-djedovic.webp",
+      "src": "https://static.acb.com/media/PRO/00/00/93/35/65/0000933565_5-6_01.jpg"
+    },
+    "amine-noua": {
+      "path": "/img/players/amine-noua.webp",
+      "src": "https://static.acb.com/media/PRO/00/00/93/32/98/0000933298_5-6_01.jpg"
+    },
+    "melwin-pantzar": {
+      "path": "/img/players/melwin-pantzar.webp",
+      "src": "https://static.acb.com/media/PRO/00/00/93/35/28/0000933528_5-6_01.jpg"
+    },
+    "matt-thomas": {
+      "path": "/img/players/matt-thomas.webp",
+      "src": "https://static.acb.com/media/PRO/00/00/94/05/76/0000940576_5-6_01.jpg"
+    },
+    "cameron-hunt": {
+      "path": "/img/players/cameron-hunt.webp",
+      "src": "https://static.acb.com/media/PRO/00/00/93/33/41/0000933341_5-6_01.jpg"
+    },
+    "willy-hernangomez": {
+      "path": "/img/players/willy-hernangomez.webp",
+      "src": "https://static.acb.com/media/PRO/00/00/93/37/08/0000933708_5-6_01.jpg"
+    },
+    "david-kravish": {
+      "path": "/img/players/david-kravish.webp",
+      "src": "https://static.acb.com/media/PRO/00/00/93/33/74/0000933374_5-6_01.jpg"
+    },
+    "kendrick-perry": {
+      "path": "/img/players/kendrick-perry.webp",
+      "src": "https://static.acb.com/media/PRO/00/00/93/34/86/0000933486_5-6_01.jpg"
+    },
+    "leandro-monteiro": {
+      "path": "/img/players/leandro-monteiro.webp",
+      "src": "https://static.acb.com/media/PRO/00/00/93/39/60/0000933960_5-6_01.jpg"
+    },
+    "gerard-villarejo": {
+      "path": "/img/players/gerard-villarejo.webp",
+      "src": "https://static.acb.com/media/PRO/00/00/93/38/96/0000933896_5-6_01.jpg"
+    }
+  },
+  "teams": {
+    "barca": {
+      "path": "/img/teams/barca.webp",
+      "src": "https://static.acb.com/img/www/clubes2024/2324BarcaLogoweb.png"
+    },
+    "baskonia": {
+      "path": "/img/teams/baskonia.webp",
+      "src": "https://static.acb.com/img/www/clubes2025/2526KosnerBaskoniaLogo.png"
+    },
+    "girona": {
+      "path": "/img/teams/girona.webp",
+      "src": "https://static.acb.com/img/www/clubes2026/202627FIATCGironaLogoPositivo.png"
+    },
+    "bilbao": {
+      "path": "/img/teams/bilbao.webp",
+      "src": "https://static.acb.com/img/www/clubes2022/logo_surnebb_pos.png"
+    },
+    "joventut": {
+      "path": "/img/teams/joventut.webp",
+      "src": "https://static.acb.com/img/www/clubes2026/202526AsisaJoventutLogoPosisitvo.png"
+    },
+    "tenerife": {
+      "path": "/img/teams/tenerife.webp",
+      "src": "https://static.acb.com/img/www/clubes2024/2425LaLagunaTenerifeLogo.png"
+    },
+    "coruna": {
+      "path": "/img/teams/coruna.webp",
+      "src": "https://static.acb.com/img/www/clubes2026/202627LeymaCorunaLogoPositivoOK.png"
+    },
+    "lleida": {
+      "path": "/img/teams/lleida.webp",
+      "src": "https://static.acb.com/img/www/clubes2026/202526IlernaLleidaLogoPositivo.png"
+    },
+    "manresa": {
+      "path": "/img/teams/manresa.webp",
+      "src": "https://static.acb.com/img/www/clubes2026/202526KidsUsManresa.png"
+    },
+    "andorra": {
+      "path": "/img/teams/andorra.webp",
+      "src": "https://static.acb.com/img/www/clubes2026/20252026MorabancAndorraLogoPositivoOK.png"
+    },
+    "obradoiro": {
+      "path": "/img/teams/obradoiro.webp",
+      "src": "https://static.acb.com/img/www/clubes2026/202627MonbusObradoiroLogoPositivoOK.png"
+    },
+    "real-madrid": {
+      "path": "/img/teams/real-madrid.webp",
+      "src": "https://static.acb.com/img/www/clubes2024/2324RealMadrid_Logoweb.png"
+    },
+    "breogan": {
+      "path": "/img/teams/breogan.webp",
+      "src": "https://static.acb.com/logos/1718/breogan_00.png"
+    },
+    "burgos": {
+      "path": "/img/teams/burgos.webp",
+      "src": "https://static.acb.com/img/www/clubes2025/2526SanPabloLogo.png"
+    },
+    "murcia": {
+      "path": "/img/teams/murcia.webp",
+      "src": "https://static.acb.com/img/www/clubes2026/202627ucamcblogoverticalcolor.png"
+    },
+    "unicaja": {
+      "path": "/img/teams/unicaja.webp",
+      "src": "https://static.acb.com/img/www/clubes2024/2324UnicajaLogo.png"
+    },
+    "valencia-basket": {
+      "path": "/img/teams/valencia-basket.webp",
+      "src": "https://static.acb.com/img/www/clubes2026/202627ValenciaBasket40Anys.png"
+    },
+    "zaragoza": {
+      "path": "/img/teams/zaragoza.webp",
+      "src": "https://static.acb.com/img/www/clubes2024/2425CasademontZaragoza.png"
+    }
+  }
+}

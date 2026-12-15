@@ -1,7 +1,7 @@
 import type { Injury } from "@/types";
 
 const STYLE = {
-  baja: { cls: "bg-[#ff453a] text-white", label: "Lesionado" },
+  baja: { cls: "bg-[#d70015] text-white", label: "Lesionado" },
   duda: { cls: "bg-[#ff9f0a] text-black", label: "Duda" },
   disponible: { cls: "bg-[#3a3a3c] text-[#ff9f0a]", label: "Molestias" },
 } as const;
@@ -24,7 +24,7 @@ export function InjuryNotice({ injury }: { injury?: Injury }) {
       {injury.expectedReturn && <p className="mt-1 text-[#d1d1d6]">Tiempo estimado de baja: {injury.expectedReturn}</p>}
       <p className="mt-2 text-xs text-muted">
         Actualizado: {injury.updated} ·{" "}
-        <a href={injury.source} target="_blank" rel="noreferrer" className="text-uni-green">
+        <a href={injury.source} target="_blank" rel="noreferrer" className="text-uni-green underline underline-offset-2">
           Ver parte médico
         </a>
       </p>

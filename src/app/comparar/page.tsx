@@ -3,6 +3,8 @@ import { averages, playerLines } from "@/lib/stats";
 import { Screen } from "@/components/ui";
 import Compare, { type CompareData } from "./Compare";
 
+export const metadata = { title: "Comparar jugadores", description: "Compara a dos jugadores del Unicaja cara a cara: puntos, rebotes, asistencias y tiro." };
+
 export default function CompararPage() {
   const data: CompareData[] = allPlayers
     .map((p) => ({

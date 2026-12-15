@@ -14,6 +14,15 @@ export function generateStaticParams() {
   return playedGames(games).map((g) => ({ id: g.id }));
 }
 
+export async function generateMetadata({ params }: PageProps<"/partidos/[id]">) {
+  const g = getGame((await params).id);
+  if (!g) return {};
+  const opp = getTeam(g.opponent)?.name ?? g.opponent;
+  const sc = gameScore(g);
+  const title = g.home ? `Unicaja ${sc?.unicaja ?? ""}-${sc?.opponent ?? ""} ${opp}` : `${opp} ${sc?.opponent ?? ""}-${sc?.unicaja ?? ""} Unicaja`;
+  return { title, description: `${title}: cuartos, estadísticas de equipo y de cada jugador (${fmtLongDate(g.date)}).` };
+}
+
 const HEAD = ["min", "pts", "t2", "t3", "tl", "ro", "rd", "reb", "ast", "rob", "per", "tap", "fc", "fr", "pm", "val"];
 
 export default async function GamePage({ params }: PageProps<"/partidos/[id]">) {

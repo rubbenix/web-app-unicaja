@@ -3,6 +3,8 @@ import type { CompetitionId } from "@/types";
 import { LinkItem, List } from "@/components/ios";
 import { Screen, SectionTitle, TeamLogo } from "@/components/ui";
 
+export const metadata = { title: "Rivales", description: "Los equipos de la Liga Endesa y cómo le ha ido al Unicaja contra cada uno." };
+
 export default function RivalesPage() {
   const groups: CompetitionId[] = ["acb", "bcl"];
   return (

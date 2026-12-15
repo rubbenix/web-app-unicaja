@@ -27,7 +27,17 @@ const TABS: { id: Platform; label: string }[] = [
 export default function SpotifyGuide() {
   const detected = useSyncExternalStore(() => () => {}, detect, () => "ios" as Platform);
   const [chosen, setChosen] = useState<Platform | null>(null);
+  const [open, setOpen] = useState(false);
   const platform = chosen ?? detected;
+
+  // Plegada al principio: así la canción (8,5 MB) solo se prepara si de verdad se quiere pasar a Spotify
+  if (!open) {
+    return (
+      <button onClick={() => setOpen(true)} className={`${btn} bg-[#1db954] text-black`}>
+        🎧 Pasar la canción a mi Spotify
+      </button>
+    );
+  }
 
   return (
     <div>

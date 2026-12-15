@@ -41,7 +41,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <App theme="ios" dark safeAreas className="k-color-brand-primary">
       {children}
-      <Tabbar labels icons className="fixed bottom-0 left-0 z-40">
+      <Tabbar component="nav" aria-label="Secciones" labels icons className="fixed bottom-0 left-0 z-40">
         <ToolbarPane>
           {TABS.map(({ href, label, Icon, IconActive, match }) => {
             const active = match(path);

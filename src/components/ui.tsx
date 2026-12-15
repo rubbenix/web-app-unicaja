@@ -18,7 +18,11 @@ export function Screen({
   return (
     <Page className="pb-safe-28">
       <LargeNavbar title={title} subtitle={subtitle} back={back} right={right} />
-      <div className="mx-auto max-w-2xl">{children}</div>
+      <main className="mx-auto max-w-2xl">
+        {/* Título principal para Google y lectores de pantalla (el visible lo pinta la barra de Konsta) */}
+        <h1 className="sr-only">{title}</h1>
+        {children}
+      </main>
     </Page>
   );
 }
@@ -39,7 +43,7 @@ export function SectionHeading({ children, className = "" }: { children: React.R
 }
 
 const COMP_STYLE: Record<CompetitionId, string> = {
-  acb: "bg-uni-green/20 text-uni-green",
+  acb: "bg-uni-green/20 text-[#4ade80]",
   bcl: "bg-uni-purple/25 text-[#b98cf0]",
   copa: "bg-amber-500/20 text-amber-400",
   supercopa: "bg-sky-500/20 text-sky-400",
@@ -55,7 +59,7 @@ export function TeamLogo({ team, size = 36 }: { team?: Pick<Team, "shortName" | 
   if (team?.logo) {
     return (
       // eslint-disable-next-line @next/next/no-img-element -- exportación estática: sin optimizador de imágenes
-      <img src={team.logo} alt="" width={size} height={size} className="shrink-0 rounded-full bg-white object-contain p-0.5" style={{ width: size, height: size }} />
+      <img src={team.logo} alt="" width={size} height={size} loading="lazy" decoding="async" className="shrink-0 rounded-full bg-white object-contain p-0.5" style={{ width: size, height: size }} />
     );
   }
   return (
@@ -73,11 +77,11 @@ export function PlayerPhoto({ photo, number, size = 40 }: { photo?: string; numb
   if (photo) {
     return (
       // eslint-disable-next-line @next/next/no-img-element -- exportación estática: sin optimizador de imágenes
-      <img src={photo} alt="" width={size} height={size} loading="lazy" className="shrink-0 rounded-full bg-[#2c2c2e] object-cover object-top" style={{ width: size, height: size }} />
+      <img src={photo} alt="" width={size} height={size} loading="lazy" decoding="async" className="shrink-0 rounded-full bg-[#2c2c2e] object-cover object-top" style={{ width: size, height: size }} />
     );
   }
   return (
-    <span className="grid shrink-0 place-items-center rounded-full bg-[#2c2c2e] font-bold text-uni-green" style={{ width: size, height: size }}>
+    <span className="grid shrink-0 place-items-center rounded-full bg-[#2c2c2e] font-bold text-[#4ade80]" style={{ width: size, height: size }}>
       {number}
     </span>
   );
@@ -96,7 +100,7 @@ export function StatBox({ label, value, accent = false }: { label: React.ReactNo
 /** Píldora de victoria / derrota. */
 export function ResultPill({ win }: { win: boolean }) {
   return (
-    <span className={`inline-grid size-5 place-items-center rounded-full text-[10px] font-bold ${win ? "bg-uni-green text-black" : "bg-[#ff453a] text-white"}`}>
+    <span className={`inline-grid size-5 place-items-center rounded-full text-[10px] font-bold ${win ? "bg-uni-green text-black" : "bg-[#d70015] text-white"}`}>
       {win ? "V" : "D"}
     </span>
   );

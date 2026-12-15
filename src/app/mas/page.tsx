@@ -3,6 +3,8 @@ import { DATA_UPDATED } from "@/lib/data";
 import { LinkItem, List, ListItem } from "@/components/ios";
 import { IconTile, Screen, SectionTitle } from "@/components/ui";
 
+export const metadata = { title: "Más", description: "Clasificación, rivales, comparador, glosario e himno del Unicaja." };
+
 export default function MasPage() {
   return (
     <Screen title="Más">

@@ -18,17 +18,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # El script solo usa la librería estándar de Node: no hace falta npm install
-      - run: node scripts/sync-acb.mjs
+      # npm ci: el paso de imágenes usa sharp para reducir fotos y escudos a WebP
+      - run: npm ci
+      - run: npm run sync
       - name: Commit si hay datos nuevos
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # meta.json cambia siempre (fecha): solo se hace commit si cambió algo más
-          if git diff --quiet -- src/data ':!src/data/meta.json'; then
+          if git diff --quiet -- src/data public/img ':!src/data/meta.json' && [ -z "$(git ls-files --others --exclude-standard public/img)" ]; then
             echo "Sin cambios en los datos."
           else
-            git add src/data
+            git add src/data public/img
             git commit -m "Datos ACB: actualización automática"
             git push
           fi

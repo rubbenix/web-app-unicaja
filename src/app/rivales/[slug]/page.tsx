@@ -13,6 +13,12 @@ export function generateStaticParams() {
   return rivals.map((t) => ({ slug: t.slug }));
 }
 
+export async function generateMetadata({ params }: PageProps<"/rivales/[slug]">) {
+  const t = getTeam((await params).slug);
+  if (!t) return {};
+  return { title: `${t.name} (rival)`, description: `${t.fullName ?? t.name}: sus partidos contra el Unicaja y sus números esta temporada.` };
+}
+
 export default async function RivalPage({ params }: PageProps<"/rivales/[slug]">) {
   const { slug } = await params;
   const team = getTeam(slug);

@@ -151,7 +151,7 @@ function AudioPlayer({ loop }: { loop: boolean }) {
       <audio
         ref={ref}
         src={AUDIO_SRC}
-        preload="metadata"
+        preload="none" // 8,5 MB: no se descarga hasta pulsar ▶
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onEnded={() => setPlaying(false)}

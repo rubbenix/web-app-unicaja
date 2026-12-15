@@ -4,6 +4,8 @@ import StatLabel from "@/components/StatLabel";
 import { LinkItem, List, ListItem } from "@/components/ios";
 import { Screen, SectionTitle, TeamLogo } from "@/components/ui";
 
+export const metadata = { title: "Clasificación", description: "Clasificación de la Liga Endesa con la posición del Unicaja y las zonas de playoff y descenso." };
+
 const ZONE_BAR = { green: "bg-uni-green", purple: "bg-uni-purple", red: "bg-[#ff453a]" };
 
 export default function ClasificacionPage() {

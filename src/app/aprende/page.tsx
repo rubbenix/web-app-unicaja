@@ -2,6 +2,8 @@ import { competitions, glossary } from "@/lib/data";
 import { Card, Screen, SectionTitle } from "@/components/ui";
 import Glossary from "./Glossary";
 
+export const metadata = { title: "Aprende baloncesto", description: "Glosario de baloncesto en español: posiciones, estadísticas y reglas explicadas fácil." };
+
 const RULES = [
   { t: "🎯 Objetivo", d: "Meter el balón en la canasta del rival más veces que él. Juegan 5 contra 5 y se pueden hacer cambios sin límite." },
   { t: "⏱️ Duración", d: "4 cuartos de 10 minutos. El reloj se para cada vez que el balón no está en juego, por eso un partido dura unas 2 horas. Si hay empate, prórrogas de 5 minutos." },

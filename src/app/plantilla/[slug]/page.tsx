@@ -7,13 +7,22 @@ import type { CompetitionId } from "@/types";
 import StatLabel from "@/components/StatLabel";
 import InjuryBadge, { InjuryNotice } from "@/components/InjuryBadge";
 import { Card, CompBadge, PlayerPhoto, Screen, SectionTitle, StatBox } from "@/components/ui";
-import PlayerChart from "./PlayerChart";
+import { PlayerChart } from "@/components/lazyCharts";
 
 // Solo existen las páginas generadas en el build (exportación estática)
 export const dynamicParams = false;
 
 export function generateStaticParams() {
   return allPlayers.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/plantilla/[slug]">) {
+  const p = getPlayer((await params).slug);
+  if (!p) return {};
+  return {
+    title: `${p.name} (#${p.number})`,
+    description: `${p.name}, ${p.position.toLowerCase()} del Unicaja: estadísticas, promedios y evolución partido a partido.`,
+  };
 }
 
 const POSITION_ID: Record<string, string> = {
