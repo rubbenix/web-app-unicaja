@@ -26,7 +26,7 @@ export const allPlayers = (playersJson as Player[]).map(withPhoto).toSorted((a, 
 /** Plantilla actual. */
 export const players = allPlayers.filter((p) => p.active);
 export const staff = (staffJson as StaffMember[]).map((s) => ({ ...s, photo: localImages.staff[s.slug]?.path ?? s.photo }));
-const STAFF_ORDER = ["Entrenadores", "Preparación física", "Fisioterapia y servicios médicos", "Delegado y utillería"];
+const STAFF_ORDER = ["Entrenadores", "Fisioterapia y servicios médicos", "Preparación física", "Delegado y utillería"];
 const groupRank = (g: string) => (STAFF_ORDER.includes(g) ? STAFF_ORDER.indexOf(g) : STAFF_ORDER.length);
 /** Cuerpo técnico agrupado por área (dentro de cada área, en el orden de la web del club). */
 export const staffGroups = (Object.entries(Object.groupBy(staff, (s) => s.group)) as [string, StaffMember[]][]).toSorted(
