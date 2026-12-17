@@ -18,7 +18,7 @@ npm run build    # build de producción
 ## Datos (`src/data/`)
 
 ```bash
-npm run sync     # descarga los datos reales de la Liga Endesa desde acb.com
+npm run sync     # descarga los datos reales de la Liga Endesa (acb.com) y el cuerpo técnico (web del club)
 npm run build    # reconstruye la app con los datos nuevos
 ```
 
@@ -30,7 +30,7 @@ npm run build    # reconstruye la app con los datos nuevos
 | `standings.json` | Clasificación de la ACB | `npm run sync` |
 | `meta.json` | Fecha de la última sincronización | `npm run sync` |
 | `injuries.json` | Lesiones: `baja`, `duda` o `disponible` (con molestias), con fuente y fecha | **A mano**, con cada parte médico |
-| `staff.json` | Cuerpo técnico | A mano |
+| `staff.json` | Cuerpo técnico completo (entrenadores, preparadores, fisios, médicos, delegado y utillero) con foto, de la web del club | `npm run sync` |
 | `competitions.json` / `glossary.json` | Textos explicativos | A mano |
 
 - Fuente: las páginas públicas de acb.com, que llevan los datos incrustados (`scripts/lib/acb.mjs`). No es una API oficial: si acb.com cambia su web, el script puede fallar, pero en ese caso se detiene sin borrar los datos que ya tienes.

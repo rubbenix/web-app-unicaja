@@ -150,5 +150,63 @@
       "path": "/img/teams/zaragoza.webp",
       "src": "https://static.acb.com/img/www/clubes2024/2425CasademontZaragoza.png"
     }
+  },
+  "staff": {
+    "txus-vidorreta": {
+      "path": "/img/staff/txus-vidorreta.webp",
+      "src": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/2/478223_10.jpg"
+    },
+    "andrija-gavrilovic": {
+      "path": "/img/staff/andrija-gavrilovic.webp",
+      "src": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/2/478224_10.jpg"
+    },
+    "fede-van-lacke": {
+      "path": "/img/staff/fede-van-lacke.webp",
+      "src": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/5/478502_10.jpg"
+    },
+    "gonzalo-hermoso-ruiz": {
+      "path": "/img/staff/gonzalo-hermoso-ruiz.webp",
+      "src": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/2/478225_10.jpg"
+    },
+    "mikel-ereno-martin": {
+      "path": "/img/staff/mikel-ereno-martin.webp",
+      "src": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/2/478228_10.jpg"
+    },
+    "javier-salvo": {
+      "path": "/img/staff/javier-salvo.webp",
+      "src": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/2/478226_10.jpg"
+    },
+    "marcos-cervero": {
+      "path": "/img/staff/marcos-cervero.webp",
+      "src": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/2/478230_10.jpg"
+    },
+    "arantxa-pareja-soria": {
+      "path": "/img/staff/arantxa-pareja-soria.webp",
+      "src": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/2/478227_10.jpg"
+    },
+    "mario-barbara": {
+      "path": "/img/staff/mario-barbara.webp",
+      "src": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/2/478231_10.jpg"
+    },
+    "jon-cortaberria": {
+      "path": "/img/staff/jon-cortaberria.webp",
+      "src": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/2/478229_10.jpg"
+    },
+    "sergio-ruiz-perez": {
+      "path": "/img/staff/sergio-ruiz-perez.webp",
+      "src": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/2/478232_10.jpg"
+    },
+    "diego-ivan-ruiz": {
+      "path": "/img/staff/diego-ivan-ruiz.webp",
+      "src": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/2/478234_10.jpg"
+    },
+    "miguel-marcos-herrera": {
+      "path": "/img/staff/miguel-marcos-herrera.webp",
+      "src": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/0/478016_10.jpg"
+    },
+    "rafael-lopez-arevalo": {
+      "path": "/img/staff/rafael-lopez-arevalo.webp",
+      "src": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/0/478019_10.jpg"
+    }
   }
 }

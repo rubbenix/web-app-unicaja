@@ -2,7 +2,8 @@
 // Uso: npm run sync
 //
 // Escribe: players.json, teams.json, games.json, standings.json y meta.json.
-// No toca: injuries.json, staff.json, glossary.json ni competitions.json (se mantienen a mano).
+// No toca: injuries.json, glossary.json ni competitions.json (se mantienen a mano).
+// staff.json lo escribe scripts/sync-staff.mjs (desde la web del club).
 // Los box scores de partidos ya terminados no cambian: si ya están guardados, no se vuelven a descargar.
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";

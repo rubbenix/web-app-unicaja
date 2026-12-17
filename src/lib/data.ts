@@ -17,7 +17,7 @@ import type { Competition, CompetitionId, Game, GlossaryEntry, Injury, Player, S
 export const DATA_UPDATED = fmtUpdated(metaJson.updated);
 
 // Fotos y escudos reducidos a WebP en public/img (scripts/images.mjs); si falta alguno, se usa el de acb.com
-const localImages = imagesJson as Record<"players" | "teams", Record<string, { path: string } | undefined>>;
+const localImages = imagesJson as Record<"players" | "teams" | "staff", Record<string, { path: string } | undefined>>;
 const withPhoto = (p: Player): Player => ({ ...p, photo: localImages.players[p.slug]?.path ?? p.photo });
 const withLogo = (t: Team): Team => ({ ...t, logo: localImages.teams[t.slug]?.path ?? t.logo });
 
@@ -25,7 +25,13 @@ const withLogo = (t: Team): Team => ({ ...t, logo: localImages.teams[t.slug]?.pa
 export const allPlayers = (playersJson as Player[]).map(withPhoto).toSorted((a, b) => a.number - b.number);
 /** Plantilla actual. */
 export const players = allPlayers.filter((p) => p.active);
-export const staff = staffJson as StaffMember[];
+export const staff = (staffJson as StaffMember[]).map((s) => ({ ...s, photo: localImages.staff[s.slug]?.path ?? s.photo }));
+const STAFF_ORDER = ["Entrenadores", "Preparación física", "Fisioterapia y servicios médicos", "Delegado y utillería"];
+const groupRank = (g: string) => (STAFF_ORDER.includes(g) ? STAFF_ORDER.indexOf(g) : STAFF_ORDER.length);
+/** Cuerpo técnico agrupado por área (dentro de cada área, en el orden de la web del club). */
+export const staffGroups = (Object.entries(Object.groupBy(staff, (s) => s.group)) as [string, StaffMember[]][]).toSorted(
+  ([a], [b]) => groupRank(a) - groupRank(b),
+);
 export const teams = (teamsJson as Team[]).map(withLogo);
 export const games = gamesJson as Game[];
 export const standings = standingsJson as Standings[];

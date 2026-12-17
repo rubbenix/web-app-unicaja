@@ -72,8 +72,8 @@ export function TeamLogo({ team, size = 36 }: { team?: Pick<Team, "shortName" | 
   );
 }
 
-/** Foto del jugador recortada en círculo, o su dorsal si no hay foto. */
-export function PlayerPhoto({ photo, number, size = 40 }: { photo?: string; number: number; size?: number }) {
+/** Foto recortada en círculo, o el dorsal (o las iniciales) si no hay foto. */
+export function PlayerPhoto({ photo, number, size = 40 }: { photo?: string; number: number | string; size?: number }) {
   if (photo) {
     return (
       // eslint-disable-next-line @next/next/no-img-element -- exportación estática: sin optimizador de imágenes

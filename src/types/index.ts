@@ -23,8 +23,11 @@ export interface Player {
 }
 
 export interface StaffMember {
+  slug: string;
   name: string;
   role: string;
+  group: string; // "Entrenadores", "Preparación física", "Fisioterapia y servicios médicos"…
+  photo?: string;
 }
 
 export interface Team {

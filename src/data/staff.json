@@ -1,9 +1,100 @@
 [
-  { "name": "Txus Vidorreta", "role": "Entrenador principal" },
-  { "name": "Andrija Gavrilovic", "role": "Entrenador ayudante" },
-  { "name": "Fede Van Lacke", "role": "Entrenador ayudante" },
-  { "name": "Gonzalo Hermoso Ruiz", "role": "Entrenador ayudante" },
-  { "name": "Mikel Ereño Martín", "role": "Entrenador ayudante" },
-  { "name": "Marcos Cerveró", "role": "Preparador físico" },
-  { "name": "Arantxa Pareja Soria", "role": "Preparadora física" }
+  {
+    "slug": "txus-vidorreta",
+    "name": "Txus Vidorreta",
+    "role": "Entrenador principal",
+    "group": "Entrenadores",
+    "photo": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/2/478223_10.jpg"
+  },
+  {
+    "slug": "andrija-gavrilovic",
+    "name": "Andrija Gavrilovic",
+    "role": "Entrenador ayudante",
+    "group": "Entrenadores",
+    "photo": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/2/478224_10.jpg"
+  },
+  {
+    "slug": "fede-van-lacke",
+    "name": "Fede Van Lacke",
+    "role": "Entrenador ayudante",
+    "group": "Entrenadores",
+    "photo": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/5/478502_10.jpg"
+  },
+  {
+    "slug": "gonzalo-hermoso-ruiz",
+    "name": "Gonzalo Hermoso Ruiz",
+    "role": "Entrenador ayudante",
+    "group": "Entrenadores",
+    "photo": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/2/478225_10.jpg"
+  },
+  {
+    "slug": "mikel-ereno-martin",
+    "name": "Mikel Ereño Martín",
+    "role": "Entrenador ayudante",
+    "group": "Entrenadores",
+    "photo": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/2/478228_10.jpg"
+  },
+  {
+    "slug": "javier-salvo",
+    "name": "Javier Salvo",
+    "role": "Delegado",
+    "group": "Delegado y utillería",
+    "photo": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/2/478226_10.jpg"
+  },
+  {
+    "slug": "marcos-cervero",
+    "name": "Marcos Cerveró",
+    "role": "Preparador físico",
+    "group": "Preparación física",
+    "photo": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/2/478230_10.jpg"
+  },
+  {
+    "slug": "arantxa-pareja-soria",
+    "name": "Arantxa Pareja Soria",
+    "role": "Preparadora física",
+    "group": "Preparación física",
+    "photo": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/2/478227_10.jpg"
+  },
+  {
+    "slug": "mario-barbara",
+    "name": "Mario Barbara",
+    "role": "Fisioterapeuta",
+    "group": "Fisioterapia y servicios médicos",
+    "photo": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/2/478231_10.jpg"
+  },
+  {
+    "slug": "jon-cortaberria",
+    "name": "Jon Cortaberría",
+    "role": "Fisioterapeuta",
+    "group": "Fisioterapia y servicios médicos",
+    "photo": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/2/478229_10.jpg"
+  },
+  {
+    "slug": "sergio-ruiz-perez",
+    "name": "Sergio Ruiz Pérez",
+    "role": "Fisioterapeuta",
+    "group": "Fisioterapia y servicios médicos",
+    "photo": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/2/478232_10.jpg"
+  },
+  {
+    "slug": "diego-ivan-ruiz",
+    "name": "Diego Iván Ruiz",
+    "role": "Utillero",
+    "group": "Delegado y utillería",
+    "photo": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/2/478234_10.jpg"
+  },
+  {
+    "slug": "miguel-marcos-herrera",
+    "name": "Dr. Miguel Marcos Herrera",
+    "role": "Médico",
+    "group": "Fisioterapia y servicios médicos",
+    "photo": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/0/478016_10.jpg"
+  },
+  {
+    "slug": "rafael-lopez-arevalo",
+    "name": "Dr. Rafael López Arévalo",
+    "role": "Médico",
+    "group": "Fisioterapia y servicios médicos",
+    "photo": "https://www.unicajabaloncesto.com/Documentos/Fotos/4/7/8/0/478019_10.jpg"
+  }
 ]
