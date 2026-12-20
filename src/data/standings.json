@@ -83,27 +83,27 @@
       },
       {
         "team": "murcia",
-        "played": 12,
-        "won": 6,
+        "played": 13,
+        "won": 7,
         "lost": 6,
-        "pointsFor": 1080,
-        "pointsAgainst": 1069
-      },
-      {
-        "team": "breogan",
-        "played": 12,
-        "won": 6,
-        "lost": 6,
-        "pointsFor": 1248,
-        "pointsAgainst": 1250
+        "pointsFor": 1184,
+        "pointsAgainst": 1149
       },
       {
         "team": "unicaja",
-        "played": 12,
-        "won": 5,
+        "played": 13,
+        "won": 6,
         "lost": 7,
-        "pointsFor": 1045,
-        "pointsAgainst": 1020
+        "pointsFor": 1160,
+        "pointsAgainst": 1118
+      },
+      {
+        "team": "breogan",
+        "played": 13,
+        "won": 6,
+        "lost": 7,
+        "pointsFor": 1339,
+        "pointsAgainst": 1345
       },
       {
         "team": "obradoiro",
@@ -122,14 +122,6 @@
         "pointsAgainst": 1174
       },
       {
-        "team": "joventut",
-        "played": 12,
-        "won": 4,
-        "lost": 8,
-        "pointsFor": 1056,
-        "pointsAgainst": 1061
-      },
-      {
         "team": "coruna",
         "played": 12,
         "won": 4,
@@ -138,20 +130,28 @@
         "pointsAgainst": 1217
       },
       {
-        "team": "burgos",
-        "played": 12,
-        "won": 3,
+        "team": "joventut",
+        "played": 13,
+        "won": 4,
         "lost": 9,
-        "pointsFor": 1069,
-        "pointsAgainst": 1129
+        "pointsFor": 1154,
+        "pointsAgainst": 1176
+      },
+      {
+        "team": "burgos",
+        "played": 13,
+        "won": 3,
+        "lost": 10,
+        "pointsFor": 1149,
+        "pointsAgainst": 1233
       },
       {
         "team": "lleida",
-        "played": 12,
-        "won": 2,
+        "played": 13,
+        "won": 3,
         "lost": 10,
-        "pointsFor": 1085,
-        "pointsAgainst": 1231
+        "pointsFor": 1180,
+        "pointsAgainst": 1322
       },
       {
         "team": "andorra",
