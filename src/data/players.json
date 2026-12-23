@@ -108,6 +108,18 @@
     "active": true
   },
   {
+    "slug": "nemanja-nedovic",
+    "acbId": 20211540,
+    "number": 16,
+    "name": "Nemanja Nedovic",
+    "position": "Escolta",
+    "heightCm": 191,
+    "age": 35,
+    "nationality": "Serbia",
+    "photo": "",
+    "active": true
+  },
+  {
     "slug": "amine-noua",
     "acbId": 30001137,
     "number": 17,
@@ -198,7 +210,7 @@
     "name": "Kendrick Perry",
     "position": "Base",
     "heightCm": 183,
-    "age": 33,
+    "age": 34,
     "nationality": "Montenegro",
     "photo": "https://static.acb.com/media/PRO/00/00/93/34/86/0000933486_5-6_01.jpg",
     "active": true
